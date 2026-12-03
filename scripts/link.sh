@@ -121,6 +121,9 @@ cp "$DOTFILES/.config/kde/plasmashellrc" "$HOME/.config/"
 cp "$DOTFILES/.config/kde/khotkeysrc" "$HOME/.config/"
 cp "$DOTFILES/.config/kde/klipperrc" "$HOME/.config/"
 cp "$DOTFILES/.config/kcminputrc" "$HOME/.config/"
+mkdir -p "$HOME/.local/share/kwin/scripts/glint/contents/code"
+link_file "$DOTFILES/.local/share/kwin/scripts/glint/metadata.json" "$HOME/.local/share/kwin/scripts/glint/metadata.json"
+link_file "$DOTFILES/.local/share/kwin/scripts/glint/contents/code/main.js" "$HOME/.local/share/kwin/scripts/glint/contents/code/main.js"
 
 echo "[7/14] Linking SSH config..."
 mkdir -p "$HOME/.ssh"
@@ -215,7 +218,7 @@ if [[ "$HOST" == arch ]]; then
         qbittorrent-nox.service talteen.service talteen.timer \
         ufc-rss-fetch.service ufc-rss-fetch.timer steam-taskbar-icons.service steam-taskbar-icons.path upscayl-watch.service \
         github-mirror@.service github-mirror-backup.timer github-mirror-sync.timer github-mirror-verify.timer \
-        mediaforge.service; do
+        mediaforge.service glint-capture.service; do
         cp "$DOTFILES/.config/systemd/user/$unit" "$HOME/.config/systemd/user/"
     done
     cp "$DOTFILES/.local/share/applications/qbittorrent-nox.desktop" "$HOME/.local/share/applications/"

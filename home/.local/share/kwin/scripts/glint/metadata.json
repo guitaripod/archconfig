@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "glint",
+        "Name": "glint screenshot shortcut",
+        "Description": "Binds Meta+Alt+C to glint's region capture",
+        "Version": "0.1",
+        "License": "GPL-3.0-or-later",
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js",
+    "KPackageStructure": "KWin/Script"
+}

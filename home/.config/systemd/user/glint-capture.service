@@ -1,0 +1,5 @@
+[Unit]
+Description=glint region capture
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/glint
