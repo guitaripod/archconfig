@@ -9,7 +9,7 @@
       },
       "models": {
         "stealth/ox-alpha": {
-          "name": "Ox Alpha · OpenRouter",
+          "name": "Ox Alpha \u00b7 OpenRouter",
           "reasoning": true,
           "tool_call": true,
           "limit": {
@@ -445,30 +445,34 @@
     }
   },
   "mcp": {
-    "zvec_grep": {
-      "type": "local",
-      "command": [
-        "zg",
-        "server",
-        "--stdio"
-      ],
-      "enabled": true,
-      "timeout": 600000
-    },
-    "1password": {
-      "type": "local",
-      "command": [
-        "/opt/1Password/1password-mcp"
-      ],
-      "enabled": true
-    },
-    "nalka": {
-      "type": "local",
-      "command": [
-        "/home/marcus/.cargo/bin/nalka",
-        "mcp"
-      ],
-      "enabled": true
+    "servers": {
+      "zvec_grep": {
+        "type": "local",
+        "command": [
+          "zg",
+          "server",
+          "--stdio"
+        ],
+        "timeout": {
+          "startup": 600000
+        },
+        "pool": true
+      },
+      "1password": {
+        "type": "local",
+        "command": [
+          "/opt/1Password/1password-mcp"
+        ],
+        "pool": true
+      },
+      "nalka": {
+        "type": "local",
+        "command": [
+          "/home/marcus/.cargo/bin/nalka",
+          "mcp"
+        ],
+        "pool": true
+      }
     }
   },
   "instructions": [
