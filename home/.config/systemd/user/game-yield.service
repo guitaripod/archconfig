@@ -1,0 +1,15 @@
+[Unit]
+Description=Confine agent builds to the E-cores while a Steam game runs
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/game-yield
+Restart=always
+RestartSec=5
+CPUWeight=20
+Environment=PYTHONUNBUFFERED=1
+SyslogIdentifier=game-yield
+
+[Install]
+WantedBy=default.target
