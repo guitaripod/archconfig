@@ -7,7 +7,9 @@ Type=simple
 ExecStart=%h/.local/bin/game-yield
 Restart=always
 RestartSec=5
-CPUWeight=20
+CPUWeight=idle
+CPUAffinity=16-27
+Nice=19
 Environment=PYTHONUNBUFFERED=1
 SyslogIdentifier=game-yield
 
