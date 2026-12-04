@@ -12,7 +12,8 @@ The user manager is not delegated the cpuset controller, so instead of AllowedCP
 the CPU affinity of every thread in those services' cgroups and re-applies it each poll, which
 also catches new processes; children inherit it anyway. No service is restarted. Afterwards
 only threads still pinned to exactly the E-cores get every CPU back, so a deliberate affinity
-set by anything else survives. GAME_YIELD_UNITS overrides the unit list.
+set by anything else survives. Build tools started anywhere else (a terminal, a script) are
+caught by name, and their children inherit it. GAME_YIELD_UNITS overrides the unit list.
 """
 
 from __future__ import annotations
@@ -25,6 +26,11 @@ import time
 DEFAULT_UNITS = ("claude-bridge.service", "opencode-serve.service", "omp-bridge.service")
 POLL_SECONDS = 3.0
 GAME_MARKER = b"SteamLaunch"
+BUILD_TOOLS = frozenset({
+    "cargo", "rustc", "swift", "swiftc", "swift-frontend", "swift-build", "swift-driver",
+    "cc1", "cc1plus", "clang", "clang++", "ld", "ld.lld", "lld", "mold", "ninja", "make",
+    "cmake", "xtool", "go", "zig",
+})
 
 
 def _read(path: str) -> bytes:
@@ -63,12 +69,22 @@ def _remote_session_scopes() -> list[str]:
 
 
 def _unit_threads(units: tuple[str, ...]) -> list[int]:
-    """Lists every thread id under the units' cgroups in app.slice and under remote session scopes."""
+    """Lists every thread of a known build tool, and every thread under the units' cgroups in
+    app.slice and under remote session scopes."""
     user_slice = f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice"
     app_slice = f"{user_slice}/user@{os.getuid()}.service/app.slice"
     roots = [f"{app_slice}/{unit}" for unit in units]
     roots += [f"{user_slice}/{scope}" for scope in _remote_session_scopes()]
+    pids: set[int] = set()
+    for entry in os.listdir("/proc"):
+        if entry.isdigit() and _read(f"/proc/{entry}/comm").decode(errors="replace").strip() in BUILD_TOOLS:
+            pids.add(int(entry))
     tids: list[int] = []
+    for pid in pids:
+        try:
+            tids.extend(int(t) for t in os.listdir(f"/proc/{pid}/task"))
+        except OSError:
+            pass
     for top in roots:
         for root, _, _ in os.walk(top):
             for pid in _read(f"{root}/cgroup.procs").split():
