@@ -114,7 +114,7 @@
         },
         "qwen4-35b-a3b-gguf": {
           "name": "Qwen4 Instant",
-          "reasoning": true,
+          "reasoning": false,
           "tool_call": true,
           "attachment": false,
           "limit": {
@@ -128,28 +128,6 @@
             "output": [
               "text"
             ]
-          },
-          "variants": {
-            "think": {
-              "chat_template_kwargs": {
-                "enable_thinking": true
-              },
-              "temperature": 0.6,
-              "top_p": 0.95,
-              "top_k": 20,
-              "min_p": 0.0,
-              "reasoning_budget_tokens": 4096,
-              "reasoning_budget_message": "\n\nI have planned enough. I will now stop thinking and take the next concrete action using a tool.\n"
-            },
-            "nothink": {
-              "chat_template_kwargs": {
-                "enable_thinking": false
-              },
-              "temperature": 0.7,
-              "top_p": 0.8,
-              "top_k": 20,
-              "min_p": 0.0
-            }
           }
         },
         "qwen4-35b-a3b-think-gguf": {
