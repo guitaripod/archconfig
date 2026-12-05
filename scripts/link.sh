@@ -221,10 +221,14 @@ if [[ "$HOST" == arch ]]; then
         mediaforge.service glint-capture.service game-yield.service; do
         cp "$DOTFILES/.config/systemd/user/$unit" "$HOME/.config/systemd/user/"
     done
-    for unit in claude-bridge opencode-serve omp-bridge llama-swap unrager-serve; do
+    for unit in tailscode-server opencode-serve omp-bridge llama-swap unrager-serve; do
         mkdir -p "$HOME/.config/systemd/user/$unit.service.d"
         cp "$DOTFILES/.config/systemd/user/$unit.service.d/resilience.conf" "$HOME/.config/systemd/user/$unit.service.d/"
     done
+    if [[ -f "$HOME/.config/systemd/user/claude-bridge.service" ]]; then
+        mkdir -p "$HOME/.config/systemd/user/claude-bridge.service.d"
+        cp "$DOTFILES/.config/systemd/user/tailscode-server.service.d/resilience.conf" "$HOME/.config/systemd/user/claude-bridge.service.d/"
+    fi
     cp "$DOTFILES/.local/share/applications/qbittorrent-nox.desktop" "$HOME/.local/share/applications/"
 elif [[ "$HOST" == x1carbon ]]; then
     cp "$DOTFILES/.config/systemd/user/opencode-serve.service" "$HOME/.config/systemd/user/"

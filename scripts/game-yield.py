@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keep agent builds off the P-cores while a game runs.
 
-The agent services (claude-bridge, opencode-serve, omp-bridge) run every compile, test and
+The agent services (tailscode-server, which was claude-bridge, opencode-serve, omp-bridge) run every compile, test and
 benchmark their sessions start, and the mac's agents build here over SSH. Their cgroups are CPUWeight=idle, so the scheduler already
 prefers anything else, but a full-width cargo or swift build still shares physical cores
 (SMT siblings), cache and clocks with the game. While any Steam launch (a `reaper SteamLaunch`
@@ -23,7 +23,7 @@ import signal
 import sys
 import time
 
-DEFAULT_UNITS = ("claude-bridge.service", "opencode-serve.service", "omp-bridge.service")
+DEFAULT_UNITS = ("tailscode-server.service", "claude-bridge.service", "opencode-serve.service", "omp-bridge.service")
 POLL_SECONDS = 3.0
 GAME_MARKER = b"SteamLaunch"
 BUILD_TOOLS = frozenset({
