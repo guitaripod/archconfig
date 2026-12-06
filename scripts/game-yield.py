@@ -13,7 +13,8 @@ the CPU affinity of every thread in those services' cgroups and re-applies it ea
 also catches new processes; children inherit it anyway. No service is restarted. Afterwards
 only threads still pinned to exactly the E-cores get every CPU back, so a deliberate affinity
 set by anything else survives. Build tools started anywhere else (a terminal, a script) are
-caught by name, and their children inherit it. GAME_YIELD_UNITS overrides the unit list.
+caught by name, and their children inherit it. GAME_YIELD_UNITS overrides the unit list, and
+GAME_YIELD_ALWAYS=1 keeps them on the E-cores whether or not a game runs.
 """
 
 from __future__ import annotations
@@ -107,6 +108,7 @@ def _pin(units: tuple[str, ...], cpus: set[int], only_from: set[int] | None = No
 
 def main() -> int:
     units = tuple(os.environ.get("GAME_YIELD_UNITS", "").split()) or DEFAULT_UNITS
+    always = os.environ.get("GAME_YIELD_ALWAYS") == "1"
     e_cores = _cpu_list("/sys/devices/cpu_atom/cpus")
     every_cpu = _cpu_list("/sys/devices/system/cpu/online")
     if not e_cores:
@@ -124,14 +126,14 @@ def main() -> int:
     signal.signal(signal.SIGINT, release)
     _pin(units, every_cpu, only_from=e_cores)
     while True:
-        gaming = _game_running()
+        gaming = always or _game_running()
         if gaming:
             _pin(units, e_cores)
         elif confined:
             _pin(units, every_cpu, only_from=e_cores)
         if gaming != confined:
             confined = gaming
-            print("game running: agent builds on E-cores" if gaming else "no game: agent builds on all CPUs", flush=True)
+            print(("always" if always else "game running") + ": agent builds on E-cores" if gaming else "no game: agent builds on all CPUs", flush=True)
         time.sleep(POLL_SECONDS)
 
 

@@ -1,5 +1,5 @@
 [Unit]
-Description=Confine agent builds to the E-cores while a Steam game runs
+Description=Confine agent builds to the E-cores
 After=graphical-session.target
 
 [Service]
@@ -11,6 +11,7 @@ CPUWeight=idle
 CPUAffinity=16-27
 Nice=19
 Environment=PYTHONUNBUFFERED=1
+Environment=GAME_YIELD_ALWAYS=1
 SyslogIdentifier=game-yield
 
 [Install]
