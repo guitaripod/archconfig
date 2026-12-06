@@ -15,16 +15,29 @@ only threads still pinned to exactly the E-cores get every CPU back, so a delibe
 set by anything else survives. Build tools started anywhere else (a terminal, a script) are
 caught by name, and their children inherit it. GAME_YIELD_UNITS overrides the unit list, and
 GAME_YIELD_ALWAYS=1 keeps them on the E-cores whether or not a game runs.
+
+tailscode-server (1.55.0 and later) places its own work: with "Leave my fast cores free" on it
+keeps itself on the E-cores, and with "Use every core while I'm away" it takes every core while
+the desktop says nobody is there. This asks it (GET /cores, password from its config.env) on
+every poll and follows it: outside a game the server's tree is left to the server, and
+everything else here takes every core while the server says the person is away. A game still
+confines everything, the server included, and when it ends the server's tree goes back to what
+the server chose. A server that does not answer is treated as before.
 """
 
 from __future__ import annotations
 
+import base64
+import json
 import os
 import signal
 import sys
 import time
+import urllib.request
 
-DEFAULT_UNITS = ("tailscode-server.service", "claude-bridge.service", "opencode-serve.service", "omp-bridge.service")
+SERVER_UNITS = ("tailscode-server.service", "claude-bridge.service")
+DEFAULT_UNITS = SERVER_UNITS + ("opencode-serve.service", "omp-bridge.service")
+SERVER_CONFIG = os.path.expanduser("~/.tailscode-server/config.env")
 POLL_SECONDS = 3.0
 GAME_MARKER = b"SteamLaunch"
 BUILD_TOOLS = frozenset({
@@ -69,17 +82,46 @@ def _remote_session_scopes() -> list[str]:
     return scopes
 
 
-def _unit_threads(units: tuple[str, ...]) -> list[int]:
+def _server_cores() -> dict | None:
+    """The local tailscode-server's own account of its cores, or None when it does not answer
+    or is too old to keep the away switch."""
+    env: dict[str, str] = {}
+    for line in _read(SERVER_CONFIG).decode(errors="replace").splitlines():
+        key, _, value = line.removeprefix("export ").partition("=")
+        env[key.strip()] = value.strip().strip("'\"")
+    password = env.get("BRIDGE_PASSWORD")
+    if not password:
+        return None
+    request = urllib.request.Request(f"http://127.0.0.1:{env.get('BRIDGE_PORT', '4098')}/cores")
+    request.add_header("Authorization", "Basic " + base64.b64encode(f"claude:{password}".encode()).decode())
+    try:
+        with urllib.request.urlopen(request, timeout=1.5) as response:
+            cores = json.load(response)
+    except (OSError, ValueError):
+        return None
+    return cores if isinstance(cores, dict) and "away" in cores else None
+
+
+def _in_server(pid: str) -> bool:
+    """True when the process lives in the server's own control group tree."""
+    cgroup = _read(f"/proc/{pid}/cgroup").decode(errors="replace")
+    return any(f"/{unit}" in cgroup for unit in SERVER_UNITS)
+
+
+def _unit_threads(units: tuple[str, ...], server: bool | None = None) -> list[int]:
     """Lists every thread of a known build tool, and every thread under the units' cgroups in
-    app.slice and under remote session scopes."""
+    app.slice and under remote session scopes. server=True keeps only the server's tree,
+    server=False everything outside it, None both."""
     user_slice = f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice"
     app_slice = f"{user_slice}/user@{os.getuid()}.service/app.slice"
-    roots = [f"{app_slice}/{unit}" for unit in units]
-    roots += [f"{user_slice}/{scope}" for scope in _remote_session_scopes()]
+    roots = [f"{app_slice}/{unit}" for unit in units if server is None or (unit in SERVER_UNITS) == server]
+    if server is not True:
+        roots += [f"{user_slice}/{scope}" for scope in _remote_session_scopes()]
     pids: set[int] = set()
     for entry in os.listdir("/proc"):
         if entry.isdigit() and _read(f"/proc/{entry}/comm").decode(errors="replace").strip() in BUILD_TOOLS:
-            pids.add(int(entry))
+            if server is None or _in_server(entry) == server:
+                pids.add(int(entry))
     tids: list[int] = []
     for pid in pids:
         try:
@@ -96,9 +138,9 @@ def _unit_threads(units: tuple[str, ...]) -> list[int]:
     return tids
 
 
-def _pin(units: tuple[str, ...], cpus: set[int], only_from: set[int] | None = None) -> None:
+def _pin(units: tuple[str, ...], cpus: set[int], only_from: set[int] | None = None, server: bool | None = None) -> None:
     """Sets each unit thread's affinity to cpus, or only for threads currently on only_from."""
-    for tid in _unit_threads(units):
+    for tid in _unit_threads(units, server):
         try:
             if only_from is None or os.sched_getaffinity(tid) == only_from:
                 os.sched_setaffinity(tid, cpus)
@@ -125,15 +167,34 @@ def main() -> int:
     signal.signal(signal.SIGTERM, release)
     signal.signal(signal.SIGINT, release)
     _pin(units, every_cpu, only_from=e_cores)
+    said = ""
     while True:
-        gaming = always or _game_running()
-        if gaming:
+        game = _game_running()
+        server = _server_cores()
+        away = bool(server and server.get("yielding") and (server.get("away") or {}).get("isAway"))
+        if game:
             _pin(units, e_cores)
-        elif confined:
-            _pin(units, every_cpu, only_from=e_cores)
-        if gaming != confined:
-            confined = gaming
-            print(("always" if always else "game running") + ": agent builds on E-cores" if gaming else "no game: agent builds on all CPUs", flush=True)
+            state = "game running: agent builds on E-cores"
+        elif server is None:
+            if always:
+                _pin(units, e_cores)
+            elif confined:
+                _pin(units, every_cpu, only_from=e_cores)
+            state = "always: agent builds on E-cores" if always else "no game: agent builds on all CPUs"
+        else:
+            if set(server.get("agents") or []) >= every_cpu:
+                _pin(units, every_cpu, only_from=e_cores, server=True)
+            if always and not away:
+                _pin(units, e_cores, server=False)
+            else:
+                _pin(units, every_cpu, only_from=e_cores, server=False)
+            state = (
+                "away: agent builds on all CPUs, the server's on what it chose" if away or not always
+                else "here: agent builds on E-cores, the server's on what it chose")
+        confined = game or always
+        if state != said:
+            said = state
+            print(state, flush=True)
         time.sleep(POLL_SECONDS)
 
 
