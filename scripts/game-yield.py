@@ -20,8 +20,9 @@ tailscode-server (1.55.0 and later) places its own work: with "Leave my fast cor
 keeps itself on the E-cores, and with "Use every core while I'm away" it takes every core while
 the desktop says nobody is there. This asks it (GET /cores, password from its config.env) on
 every poll and follows it: outside a game the server's tree is left to the server, and
-everything else here follows its "Leave my fast cores free" switch (on the E-cores while it is on
-and the person is here, every core while it is off or they are away). A game still
+everything else here follows its "Leave my fast cores free" switch (on the cores the server's
+agents may use while it is on and the person is here, the E-cores plus any fast cores lent;
+every core while it is off or they are away). A game still
 confines everything, the server included, and when it ends the server's tree goes back to what
 the server chose. Only a server that does not answer leaves it to GAME_YIELD_ALWAYS.
 """
@@ -160,8 +161,11 @@ def main() -> int:
         return 0
 
     confined = False
+    lent: set[int] = set()
 
     def release(*_: object) -> None:
+        if lent:
+            _pin(units, every_cpu, only_from=lent)
         _pin(units, every_cpu, only_from=e_cores)
         sys.exit(0)
 
@@ -186,12 +190,20 @@ def main() -> int:
             if set(server.get("agents") or []) >= every_cpu:
                 _pin(units, every_cpu, only_from=e_cores, server=True)
             keep_free = bool(server.get("yielding")) and not away
+            shared = set(server.get("agents") or []) & every_cpu or e_cores
             if keep_free:
-                _pin(units, e_cores, server=False)
+                if lent and lent != shared:
+                    _pin(units, shared, only_from=lent, server=False)
+                _pin(units, shared, server=False)
+                lent = shared
             else:
+                _pin(units, every_cpu, only_from=lent or e_cores, server=False)
                 _pin(units, every_cpu, only_from=e_cores, server=False)
+                lent = set()
+            extra = len(shared - e_cores)
             state = (
-                "here: agent builds on E-cores, as the server's switch says" if keep_free
+                f"here: agent builds on E-cores{f' and {extra} lent CPUs' if extra else ''}, as the server's switch says"
+                if keep_free
                 else "switch off or away: agent builds on all CPUs")
         confined = game or always or bool(server and server.get("yielding"))
         if state != said:
