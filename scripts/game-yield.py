@@ -20,9 +20,10 @@ tailscode-server (1.55.0 and later) places its own work: with "Leave my fast cor
 keeps itself on the E-cores, and with "Use every core while I'm away" it takes every core while
 the desktop says nobody is there. This asks it (GET /cores, password from its config.env) on
 every poll and follows it: outside a game the server's tree is left to the server, and
-everything else here takes every core while the server says the person is away. A game still
+everything else here follows its "Leave my fast cores free" switch (on the E-cores while it is on
+and the person is here, every core while it is off or they are away). A game still
 confines everything, the server included, and when it ends the server's tree goes back to what
-the server chose. A server that does not answer is treated as before.
+the server chose. Only a server that does not answer leaves it to GAME_YIELD_ALWAYS.
 """
 
 from __future__ import annotations
@@ -184,14 +185,15 @@ def main() -> int:
         else:
             if set(server.get("agents") or []) >= every_cpu:
                 _pin(units, every_cpu, only_from=e_cores, server=True)
-            if always and not away:
+            keep_free = bool(server.get("yielding")) and not away
+            if keep_free:
                 _pin(units, e_cores, server=False)
             else:
                 _pin(units, every_cpu, only_from=e_cores, server=False)
             state = (
-                "away: agent builds on all CPUs, the server's on what it chose" if away or not always
-                else "here: agent builds on E-cores, the server's on what it chose")
-        confined = game or always
+                "here: agent builds on E-cores, as the server's switch says" if keep_free
+                else "switch off or away: agent builds on all CPUs")
+        confined = game or always or bool(server and server.get("yielding"))
         if state != said:
             said = state
             print(state, flush=True)
