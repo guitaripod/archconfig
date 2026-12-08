@@ -70,7 +70,7 @@ if [[ "$HOST" == "x1carbon" ]]; then
     sudo install -m 644 "$DOTFILES_DIR/etc/x1carbon/pam.d/"* /etc/pam.d/
 fi
 
-echo "[6/7] Enabling services..."
+echo "[6/8] Enabling services..."
 SERVICE_LIST="$SCRIPT_DIR/enabled-services-$HOST.txt"
 [[ -f "$SERVICE_LIST" ]] || SERVICE_LIST="$SCRIPT_DIR/enabled-services.txt"
 while IFS= read -r service; do
@@ -80,7 +80,7 @@ while IFS= read -r service; do
     fi
 done < "$SERVICE_LIST"
 
-echo "[7/7] Building ThemeSwitch (Qt6 + KF6 GlobalAccel)..."
+echo "[7/8] Building ThemeSwitch (Qt6 + KF6 GlobalAccel)..."
 mkdir -p "$HOME/Dev/cpp"
 if [[ -d "$HOME/Dev/cpp/ThemeSwitch/.git" ]]; then
     git -C "$HOME/Dev/cpp/ThemeSwitch" pull
@@ -91,6 +91,18 @@ cmake -S "$HOME/Dev/cpp/ThemeSwitch" -B "$HOME/Dev/cpp/ThemeSwitch/build"
 cmake --build "$HOME/Dev/cpp/ThemeSwitch/build"
 mkdir -p "$HOME/.local/bin"
 ln -sf "$HOME/Dev/cpp/ThemeSwitch/build/ThemeSwitch" "$HOME/.local/bin/themeswitch"
+
+echo "[8/8] Installing Tailbox (tailboxd serves ~ to the tailnet)..."
+if ! ls "$HOME/.local/share/swiftly/toolchains" 2>/dev/null | grep -q .; then
+    swiftly init --assume-yes --quiet-shell-followup
+fi
+mkdir -p "$HOME/Dev/swift"
+if [[ -d "$HOME/Dev/swift/Tailbox/.git" ]]; then
+    git -C "$HOME/Dev/swift/Tailbox" pull --ff-only
+else
+    git clone git@github.com:guitaripod/tailbox.git "$HOME/Dev/swift/Tailbox"
+fi
+"$HOME/Dev/swift/Tailbox/scripts/install-linux.sh"
 
 echo ""
 echo "=== Installation complete ==="
