@@ -100,7 +100,7 @@ mkdir -p "$HOME/Dev/swift"
 if [[ -d "$HOME/Dev/swift/Tailbox/.git" ]]; then
     git -C "$HOME/Dev/swift/Tailbox" pull --ff-only
 else
-    git clone git@github.com:guitaripod/tailbox.git "$HOME/Dev/swift/Tailbox"
+    git clone https://github.com/guitaripod/tailbox.git "$HOME/Dev/swift/Tailbox"
 fi
 "$HOME/Dev/swift/Tailbox/scripts/install-linux.sh"
 
