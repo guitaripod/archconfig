@@ -179,3 +179,6 @@ activeForeground=252,252,252
 inactiveBackground=32,36,40
 inactiveBlend=161,169,177
 inactiveForeground=161,169,177
+
+[KScreen]
+XwaylandClientsScale=false
