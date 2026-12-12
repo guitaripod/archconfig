@@ -25,6 +25,11 @@ agents may use while it is on and the person is here, the E-cores plus any fast 
 every core while it is off or they are away). A game still
 confines everything, the server included, and when it ends the server's tree goes back to what
 the server chose. Only a server that does not answer leaves it to GAME_YIELD_ALWAYS.
+
+tailscode-server 1.64.0 and later has game mode ("Free my fast cores while I play"): it finds the
+Steam launch itself and keeps its own work on the E-cores while one runs. When its /cores answer
+carries `game`, that is the one word on whether a game runs, so turning game mode off in the app
+turns it off here too; only an older or silent server leaves the look at /proc to this script.
 """
 
 from __future__ import annotations
@@ -174,8 +179,8 @@ def main() -> int:
     _pin(units, every_cpu, only_from=e_cores)
     said = ""
     while True:
-        game = _game_running()
         server = _server_cores()
+        game = bool(server["game"].get("playing")) if server and isinstance(server.get("game"), dict) else _game_running()
         away = bool(server and server.get("yielding") and (server.get("away") or {}).get("isAway"))
         if game:
             _pin(units, e_cores)
