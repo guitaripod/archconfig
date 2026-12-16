@@ -1,0 +1,110 @@
+# Where qbt-sorter is allowed to file a torrent.
+#
+# One `[roots.<id>]` block per destination the library actually uses. `id` is what
+# the model answers with, `path` is the save path qBittorrent is given and `hint`
+# is the line the model reads, so keep the hints about the owner's habits rather
+# than about ideal media organisation.
+#
+# Add a block when a new shelf appears; nothing else has to change.
+
+[library]
+unsorted = "/mnt/nvme8tb/Downloads"
+min_confidence = 0.6
+notify = true
+
+[model]
+url = "http://localhost:8081/v1/chat/completions"
+name = "optimus-crime"
+
+# A torrent is answered without thinking first, in under a second. The thinking
+# pass runs only when that answer is unsure, contradicts a format signal, or the
+# release carries no signal the router recognises, because thinking costs about
+# five seconds and buys roughly four points of exact accuracy.
+effort = "low"
+effort_fast = "none"
+max_tokens = 2400
+max_tokens_fast = 400
+settle_above = 0.85
+
+# `passes = 1` accepts whatever the first ask says, for a model you trust to get
+# it right without the second opinion. `passes = 2` keeps the two-pass behaviour.
+passes = 2
+timeout = 25
+examples = 22
+
+[roots.tv]
+path = "/mnt/stuff2/TV Shows"
+hint = "series, single episodes, season packs, anime; subpath is <Show>/Season NN using the owner's exact show folder"
+
+[roots.movies]
+path = "/mnt/stuff2/Movies"
+hint = "feature films, documentaries, stand-up specials, movie collections; empty subpath"
+
+[roots.music]
+path = "/mnt/nvme8tb/Music"
+formerly = ["/mnt/stuff2/Music"]
+hint = "albums, discographies, soundtracks, FLAC and MP3 rips; empty subpath"
+
+[roots.sports]
+path = "/mnt/stuff2/Sports"
+hint = "UFC, MMA, boxing, wrestling and other sport broadcasts and prelims; empty subpath"
+
+[roots.adult]
+path = "/mnt/stuff2/Holy Grail"
+hint = "adult scenes and compilations; subpath is the performer folder when one already exists"
+
+[roots.books]
+path = "/mnt/stuff2/Books"
+hint = "ebooks and technical book releases; empty subpath"
+
+[roots.comics]
+path = "/mnt/stuff2/Comics"
+hint = "comic and manga releases; empty subpath"
+
+[roots.documents]
+path = "/mnt/stuff2/Documents"
+hint = "manuals, papers, scanned documents and course material"
+
+[roots.software]
+path = "/mnt/stuff2/Software"
+hint = "operating system images, applications and utilities that are not games"
+
+[roots.games]
+path = "/mnt/GamesSSD1TB"
+hint = "PC games, repacks, game updates and DLC; empty subpath, the release folder becomes the install folder"
+
+[roots.ps1]
+path = "/mnt/stuff2/Sony - PlayStation (America)"
+hint = "original PlayStation ROMs, usually zipped USA sets"
+
+[roots.ps2]
+path = "/mnt/stuff2/Sony PlayStation 2"
+hint = "PlayStation 2 ROMs and console sets"
+
+[roots.vita]
+path = "/mnt/stuff2/Sony PlayStation Vita"
+hint = "PlayStation Vita games and collections"
+
+[roots.switch]
+path = "/mnt/stuff2/Nintendo Switch"
+hint = "Nintendo Switch games and ROM sets"
+
+[roots.wiiu]
+path = "/mnt/stuff2/Nintendo WiiU"
+hint = "Nintendo Wii U games and ROM sets"
+
+[roots.3ds]
+path = "/mnt/stuff2/Nintendo 3DS"
+hint = "Nintendo 3DS games and ROM sets"
+
+[roots.gbc]
+path = "/mnt/stuff2/Nintendo Game Boy Color"
+hint = "Game Boy and Game Boy Color ROM sets"
+
+[roots.collections]
+path = "/mnt/stuff2"
+hint = "big multi-platform ROM or game collections that span several consoles"
+
+[roots.unsorted]
+path = "/mnt/nvme8tb/Downloads"
+hint = "the default download folder, for anything the router cannot place"

@@ -1,0 +1,82 @@
+[paths]
+movies = "/mnt/stuff2/Movies"
+tv = "/mnt/stuff2/TV Shows"
+staging = "/mnt/nvme8tb/Downloads"
+min_free_gb = 40
+
+[score.resolution]
+2160 = 40
+1080 = 30
+720 = 8
+480 = -80
+
+[score.source]
+remux = 25
+bluray = 20
+webdl = 15
+webrip = 7
+hdtv = 0
+dvdrip = -25
+
+[score.codec]
+x265 = 8
+av1 = 8
+x264 = 4
+xvid = -30
+
+[score.hdr]
+dv = 10
+hdr10 = 8
+hdr = 6
+
+[score.audio]
+truehd = 6
+dtshd = 5
+eac3 = 4
+ac3 = 2
+aac = 1
+
+[score.groups.bonus]
+NTb = 12
+FLUX = 10
+CMRG = 8
+playWEB = 6
+
+[score.groups.penalty]
+YIFY = -35
+YTS = -30
+
+[seeders]
+min = 3
+full = 20
+bonus = 5
+
+[size]
+movies = [0.4, 60]
+tv = [0.2, 140]
+
+[reject]
+sources = ["cam", "ts", "tc", "scr"]
+codecs = ["xvid", "divx", "mpeg2"]
+flags = ["sample", "watermark"]
+
+[ladder]
+min_score = 55
+max_attempts = 3
+upgrade_gap = 12
+tie_window = 6
+
+[languages]
+prefer = ["fi", "en"]
+subtitles = []
+
+[season]
+mode = "pack"
+
+[model]
+url = "http://localhost:8081/v1/chat/completions"
+name = "optimus-crime"
+timeout = 25
+
+[notify]
+enabled = true

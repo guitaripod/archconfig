@@ -162,6 +162,21 @@ link_file "$DOTFILES/.config/mpv/mpv.conf" "$HOME/.config/mpv/mpv.conf"
 link_file "$DOTFILES/.config/mpv/input.conf" "$HOME/.config/mpv/input.conf"
 link_file "$DOTFILES/.config/mpv/scripts" "$HOME/.config/mpv/scripts"
 
+if [[ "$HOST" == arch ]]; then
+    for app in llama-swap qbt-sorter nouto nalka rounds shotcaller unrager crucible-server; do
+        mkdir -p "$HOME/.config/$app"
+    done
+    link_file "$DOTFILES/.config/llama-swap/config.yaml" "$HOME/.config/llama-swap/config.yaml"
+    link_file "$DOTFILES/.config/qbt-sorter/taxonomy.toml" "$HOME/.config/qbt-sorter/taxonomy.toml"
+    link_file "$DOTFILES/.config/nouto/selection.toml" "$HOME/.config/nouto/selection.toml"
+    link_file "$DOTFILES/.config/nalka/config.toml" "$HOME/.config/nalka/config.toml"
+    link_file "$DOTFILES/.config/rounds/config.toml" "$HOME/.config/rounds/config.toml"
+    link_file "$DOTFILES/.config/shotcaller/shotcaller.toml" "$HOME/.config/shotcaller/shotcaller.toml"
+    link_file "$DOTFILES/.config/shotcaller/dev.toml" "$HOME/.config/shotcaller/dev.toml"
+    link_file "$DOTFILES/.config/unrager/filter.toml" "$HOME/.config/unrager/filter.toml"
+    link_file "$DOTFILES/.config/crucible-server/config.toml" "$HOME/.config/crucible-server/config.toml"
+fi
+
 echo "[11/14] Linking browser configs..."
 if has_nvidia_gpu; then
     link_file "$DOTFILES/.config/vivaldi-stable.conf" "$HOME/.config/vivaldi-stable.conf"

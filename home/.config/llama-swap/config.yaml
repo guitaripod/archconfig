@@ -1,0 +1,683 @@
+# llama-swap: one port, wake-on-prompt, idle unload
+healthCheckTimeout: 1800
+logLevel: info
+startPort: 10001
+globalTTL: 600          # unload after 10 min idle (matches old ollama OLLAMA_KEEP_ALIVE=10m)
+unloadTimeout: 15
+
+macros:
+  llama: >
+    /home/marcus/llama.cpp/build/bin/llama-server
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 999
+    --flash-attn on
+    --jinja
+    --threads 8
+  llama-bolt: >
+    /mnt/nvme8tb/llama-build/llama.cpp-bolt/build/bin/llama-server
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 999
+    --flash-attn on
+    --jinja
+    --threads 8
+  llama-inkling: >
+    /mnt/nvme8tb/llama-build/llama.cpp-inkling/llama-server
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 999
+    --flash-attn on
+    --jinja
+    --threads 8
+  llama-qwen4: >
+    /mnt/nvme8tb/llama-build/llama.cpp-qwen4/build/bin/llama-server
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 999
+    --flash-attn on
+    --jinja
+    --threads 8
+  vllm-image: vllm/vllm-openai:v0.33.0
+  vllm-run: >
+    docker run --rm
+    --device nvidia.com/gpu=all
+    --ipc=host
+    --user 1000:1000
+    --memory=40g
+    --memory-swap=40g
+    -e HOME=/cache/home
+    -e HF_HOME=/hf
+    -e HF_HUB_OFFLINE=1
+    -e VLLM_CACHE_ROOT=/cache/vllm
+    -e XDG_CACHE_HOME=/cache
+    -e FLASHINFER_WORKSPACE_BASE=/cache
+    -e TRITON_CACHE_DIR=/cache/triton
+    -e MAX_JOBS=3
+    -v /mnt/nvme8tb/hf:/hf
+    -v /mnt/nvme8tb/vllm-cache:/cache
+  blobs: /mnt/nvme8tb/llama-models
+
+models:
+  nemotron-3.5-super-vl-120b-nvfp4:
+    name: "Super"
+    description: "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B · vLLM · NVFP4 · MTP · 256K"
+    metadata:
+      agent:
+        style: nemotron
+    cmd: |
+      ${vllm-run}
+      --name vllm-nemotron-super
+      -p 127.0.0.1:${PORT}:8000
+      ${vllm-image}
+      nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
+      --served-model-name nemotron-3.5-super-vl-120b-nvfp4
+      --tensor-parallel-size 1
+      --max-num-seqs 4
+      --max-model-len 262144
+      --gpu-memory-utilization 0.80
+      --kv-cache-memory-bytes 3221225472
+      --max-num-batched-tokens 8192
+      --block-size 64
+      --prefix-match-unit 64
+      --trust-remote-code
+      --speculative-config.method mtp
+      --speculative-config.num_speculative_tokens 3
+      --mamba-backend flashinfer
+      --mamba-ssm-cache-dtype float16
+      --enable-mamba-cache-stochastic-rounding
+      --mamba-cache-philox-rounds 5
+      --enable-mamba-shared-prefix-checkpoint
+      --mamba-cache-mode align
+      --enable-auto-tool-choice
+      --tool-call-parser qwen3_coder
+      --reasoning-parser nemotron_v3
+    cmdStop: docker stop vllm-nemotron-super
+    ttl: 600
+
+  qwen4-35b-a3b-gguf:
+    name: "Qwen4 Instant"
+    description: "Qwen4-35B-A3B · llama.cpp · UD-Q8_K_XL · MTP · 256K"
+    metadata:
+      agent:
+        style: qwen
+        efforts: ["none"]
+        context: 262144
+        vision: false
+    env:
+      - LLAMA_ARG_CACHE_RAM=0
+      - LD_LIBRARY_PATH=/mnt/nvme8tb/llama-build/llama.cpp-qwen4/build/bin
+      - 'LLAMA_ARG_CHAT_TEMPLATE_KWARGS={"enable_thinking":false}'
+    cmd: |
+      ${llama-qwen4}
+      -m ${blobs}/Qwen4-35B-A3B-GGUF/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf
+      --ctx-size 262144
+      --parallel 8
+      --kv-unified
+      --batch-size 2048
+      --ubatch-size 512
+      --spec-type draft-mtp
+      --spec-draft-n-max 2
+      --temp 0.7
+      --top-p 0.8
+      --top-k 20
+      --min-p 0.0
+      --presence-penalty 1.5
+    ttl: 600
+
+  qwen4-35b-a3b-think-gguf:
+    name: "Qwen4 Think"
+    description: "Qwen4-35B-A3B · llama.cpp · UD-Q8_K_XL · MTP · 256K"
+    metadata:
+      agent:
+        style: qwen
+        efforts: ["low", "high", "xhigh"]
+        context: 262144
+        vision: false
+    env:
+      - LLAMA_ARG_CACHE_RAM=0
+      - LD_LIBRARY_PATH=/mnt/nvme8tb/llama-build/llama.cpp-qwen4/build/bin
+    cmd: |
+      ${llama-qwen4}
+      -m ${blobs}/Qwen4-35B-A3B-GGUF/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf
+      --ctx-size 262144
+      --parallel 8
+      --kv-unified
+      --batch-size 2048
+      --ubatch-size 512
+      --spec-type draft-mtp
+      --spec-draft-n-max 2
+      --temp 1.0
+      --top-p 0.95
+      --top-k 20
+      --min-p 0.0
+      --presence-penalty 0.0
+    ttl: 600
+
+  qwen4-35b-a3b-be-nvfp4:
+    name: "Qwen4 Uncensored"
+    description: "Qwen4-35B-A3B-BE · Uncensored · SGLang · NVFP4 · MTP · 256K"
+    metadata:
+      agent:
+        style: qwen
+        efforts: ["low", "high", "xhigh"]
+        context: 262144
+        vision: false
+    cmd: |
+      /usr/bin/env PORT=${PORT}
+      /mnt/nvme8tb/sglang/serve-qwen4-nvfp4-gpu.sh
+    checkEndpoint: /health
+    ttl: 600
+
+  optimus-crime:
+    name: "Optimus Crime"
+    description: "Qwen4-35B-A3B-Optimus-Crime · qwengine · NVFP4 · MTP · 512K"
+    metadata:
+      agent:
+        main: true
+        style: qwen
+        efforts: ["low", "high", "xhigh"]
+        context: 524288
+        vision: false
+    cmd: |
+      /usr/bin/env PORT=${PORT}
+      /mnt/nvme8tb/optimus-crime/serve.sh
+    checkEndpoint: /health
+    ttl: 0
+    concurrencyLimit: 8
+
+  groot-19b-a3b-nvfp4:
+    name: "Groot"
+    description: "Groot-19B-A3B-261023 · vLLM · NVFP4 · MTP · 256K"
+    metadata:
+      agent:
+        style: qwen
+        efforts: ["none", "medium"]
+        context: 262144
+    cmd: |
+      ${vllm-run}
+      --name vllm-groot
+      -p 127.0.0.1:${PORT}:8000
+      ${vllm-image}
+      GrootTeam/Groot-19B-A3B-261023-NVFP4
+      --served-model-name groot-19b-a3b-nvfp4
+      --tensor-parallel-size 1
+      --max-num-seqs 8
+      --max-model-len 262144
+      --gpu-memory-utilization 0.48
+      --kv-cache-memory-bytes 30064771072
+      --max-num-batched-tokens 8192
+      --enable-prefix-caching
+      --trust-remote-code
+      --speculative-config.method qwen3_next_mtp
+      --speculative-config.num_speculative_tokens 2
+      --enable-auto-tool-choice
+      --tool-call-parser qwen3_coder
+      --reasoning-parser qwen3
+    cmdStop: docker stop vllm-groot
+    ttl: 600
+
+  nemotron-3.5-bolt-74b-a9b-24gb-gguf:
+    name: "Bolt"
+    description: "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB · llama.cpp · IQ2 · DFlash · 256K"
+    metadata:
+      agent:
+        style: nemotron
+    cmd: |
+      ${llama-bolt}
+      -m ${blobs}/nemotron-bolt/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf
+      --mmproj ${blobs}/nemotron-bolt/mmproj-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf
+      --ctx-size 262144
+      --parallel 8
+      --kv-unified
+      --batch-size 2048
+      --ubatch-size 512
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --temp 1.0
+      --top-p 0.95
+      --spec-type draft-dflash
+      --spec-draft-n-max 6
+      --spec-draft-model ${blobs}/nemotron-bolt/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr.gguf
+      --spec-draft-ngl 999
+      --reasoning-format deepseek
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+      - LD_LIBRARY_PATH=/mnt/nvme8tb/llama-build/llama.cpp-bolt/build/bin
+      - LLAMA_ARG_CACHE_RAM=0
+    ttl: 600
+
+  nemotron-3.5-bolt-74b-a9b-24gb-abliterated-gguf:
+    name: "Bolt Unchained"
+    description: "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Abliterated-24GB · llama.cpp · IQ2 · DFlash · 256K"
+    metadata:
+      agent:
+        style: nemotron
+        context: 262144
+    cmd: |
+      ${llama-bolt}
+      -m ${blobs}/nemotron-bolt-abliterated/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-Abliterated-24GB.gguf
+      --mmproj ${blobs}/nemotron-bolt/mmproj-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf
+      --ctx-size 262144
+      --parallel 16
+      --kv-unified
+      --ctx-checkpoints 1
+      --batch-size 4096
+      --ubatch-size 2048
+      --temp 1.0
+      --top-p 0.95
+      --spec-type draft-dflash
+      --spec-draft-n-max 7
+      --spec-draft-model ${blobs}/nemotron-bolt/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr.gguf
+      --spec-draft-ngl 999
+      --reasoning-format deepseek
+      --reasoning-budget 16384
+      --reasoning-budget-message "Thinking budget reached, answering now."
+      --dry-multiplier 0.8
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+      - LD_LIBRARY_PATH=/mnt/nvme8tb/llama-build/llama.cpp-bolt/build/bin
+      - LLAMA_ARG_CACHE_RAM=0
+    ttl: 600
+    concurrencyLimit: 32
+
+  nemotron-3.5-bolt-e4b-4gb-gguf:
+    name: "Bolt Pocket"
+    description: "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB · llama.cpp · Q4_K_M · DFlash · 128K"
+    metadata:
+      agent:
+        style: nemotron
+        vision: false
+    cmd: |
+      ${llama}
+      -m ${blobs}/nemotron-bolt-e4b/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf
+      --ctx-size 131072
+      --parallel 8
+      --kv-unified
+      --batch-size 2048
+      --ubatch-size 512
+      --temp 1.0
+      --top-p 0.95
+      --spec-type draft-dflash
+      --spec-draft-n-max 7
+      --spec-draft-model ${blobs}/nemotron-bolt-e4b/Nemotron-3.5-Bolt-E4B-DFlash-BF16.gguf
+      --spec-draft-ngl 999
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+      - LLAMA_ARG_CACHE_RAM=0
+    ttl: 600
+
+  flint:
+    name: "Flint"
+    description: "Flint · llama.cpp · Q8_0 · 256K"
+    metadata:
+      agent:
+        style: flint
+        vision: false
+    cmd: |
+      ${llama}
+      -m ${blobs}/flint/flint-Q8_0.gguf
+      --ctx-size 262144
+      --parallel 8
+      --kv-unified
+      --batch-size 2048
+      --ubatch-size 512
+      --temp 1.0
+      --top-p 0.95
+      --top-k 20
+      --reasoning-format deepseek
+    env:
+      - LLAMA_ARG_CACHE_RAM=0
+    ttl: 600
+
+  inkling-2-mini-26b-gguf:
+    name: "Inkling"
+    description: "Inkling-2-Mini · SGLang · NVFP4 · DSpark · 256K"
+    metadata:
+      agent:
+        style: gptoss
+        efforts: ["minimal", "low", "medium", "high", "max"]
+        context: 262144
+    cmd: |
+      /usr/bin/env PORT=${PORT} MODEL_NAME=inkling-2-mini-26b-gguf
+      /mnt/nvme8tb/sglang/serve-inkling-gpu.sh
+    cmdStop: docker stop sglang-inkling
+    ttl: 600
+
+  inkling-2-mini-26b-llamacpp:
+    name: "Inkling Failsafe"
+    description: "Inkling 2 Mini 26B · llama.cpp · Q8 · DSpark · 256K"
+    cmd: |
+      ${llama-inkling}
+      -m ${blobs}/inkling-2-mini/Inkling-2-Mini-UD-Q8_K_XL.gguf
+      --mmproj ${blobs}/inkling-2-mini/mmproj-BF16.gguf
+      --ctx-size 262144
+      --parallel 8
+      --kv-unified
+      --batch-size 2048
+      --ubatch-size 512
+      --temp 1.0
+      --top-p 1.0
+      --top-k 0
+      --min-p 0.0
+      --spec-type draft-dspark
+      --spec-draft-n-max 3
+      --spec-draft-model ${blobs}/inkling-2-mini/dspark/dspark-Inkling-2-Mini-BF16.gguf
+      --spec-draft-ngl 999
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+      - LD_LIBRARY_PATH=/mnt/nvme8tb/llama-build/llama.cpp-inkling:/opt/cuda/lib64
+      - LLAMA_ARG_CACHE_RAM=0
+    ttl: 600
+
+  pennyroyal:
+    name: "Pennyroyal"
+    description: "Qwen3.8-27B-Uncensored · SGLang · FP8 · DFlash2 · 256K"
+    metadata:
+      agent:
+        style: qwen
+        opencode_id: sglang-27b
+        context: 262144
+    cmd: |
+      /usr/bin/env PORT=${PORT}
+      /mnt/nvme8tb/sglang/serve-27b-gpu.sh
+    checkEndpoint: /health
+    ttl: 600
+    aliases:
+      - sglang-27b
+
+  sglang-gptoss120b:
+    name: "GPT-OSS"
+    description: "gpt-oss-120b · SGLang · MXFP4 · DFlash · 128K"
+    metadata:
+      agent:
+        style: gptoss
+        opencode: false
+        vision: false
+    cmd: |
+      /usr/bin/env PORT=${PORT}
+      /mnt/nvme8tb/sglang/serve-gptoss120b-gpu.sh
+    checkEndpoint: /health
+    ttl: 600
+    aliases:
+      - gpt-oss-120b
+
+  sglang-muse30b:
+    name: "Glimmer"
+    description: "Muse Glimmer 30B · SGLang · FP8 · DFlash2 · 128K"
+    metadata:
+      agent:
+        style: muse
+    cmd: |
+      /usr/bin/env PORT=${PORT}
+      /mnt/nvme8tb/sglang/serve-muse-glimmer-gpu.sh
+    checkEndpoint: /health
+    ttl: 600
+    aliases:
+      - muse-glimmer
+
+  qwen3-4b-instruct-gguf:
+    name: "Qwen3 Instruct"
+    description: "Qwen3-4B-Instruct-2507 · llama.cpp · Q4_K_M · 16K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+      --ctx-size 16384
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+  gpulens-helper:
+    name: "Lens Helper"
+    description: "Qwen3 4B Instruct · llama.cpp · Q4_K_M · 4K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+      --ctx-size 4096
+      --parallel 1
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+    ttl: 600
+  qwen3-4b-thinking-gguf:
+    name: "Qwen3 Thinking"
+    description: "Qwen3-4B-Thinking-2507 · llama.cpp · Q4_K_M · 16K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/Qwen3-4B-Thinking-2507-Q4_K_M.gguf
+      --ctx-size 16384
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+  qwen3-1_7b-gguf:
+    name: "Qwen3 1.7B"
+    description: "Qwen3-1.7B · llama.cpp · Q4_K_M · 16K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/Qwen3-1.7B-Q4_K_M.gguf
+      --ctx-size 16384
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+  qwen3-0_6b-gguf:
+    name: "Qwen3 0.6B"
+    description: "Qwen3-0.6B · llama.cpp · Q4_K_M · 16K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/Qwen3-0.6B-Q4_K_M.gguf
+      --ctx-size 16384
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+  lfm2-1_2b-gguf:
+    name: "LFM2 1.2B"
+    description: "LFM2-1.2B · llama.cpp · Q4_K_M · 16K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/LFM2-1.2B-Q4_K_M.gguf
+      --ctx-size 16384
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+  gemma3-1b-gguf:
+    name: "Gemma3 1B"
+    description: "gemma-3-1b-it · llama.cpp · Q4_K_M · 16K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/gemma-3-1b-it-Q4_K_M.gguf
+      --ctx-size 16384
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+
+  lfm2_5-2_6b-gguf:
+    name: "LFM2.5 2.6B"
+    description: "LFM2.5-2.6B · llama.cpp · Q4_K_M · 16K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/LFM2.5-2.6B-Q4_K_M.gguf
+      --ctx-size 16384
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+
+  lfm3-1.7b-gguf:
+    name: "LFM3 1.7B"
+    description: "LFM3-1.7B · llama.cpp · Q4_K_M · 256K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/llama-models/lfm3/LFM3-1.7B-Q4_K_M.gguf
+      --ctx-size 262144
+      --parallel 8
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --batch-size 2048
+      --ubatch-size 512
+      --temp 0.1
+      --top-k 50
+      --repeat-penalty 1.1
+    env:
+      - LLAMA_ARG_CACHE_RAM=0
+    ttl: 600
+
+  gemma4-e2b-gguf:
+    name: "Gemma4 E2B"
+    description: "gemma-4-E2B-it · llama.cpp · Q4_K_M · 128K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/gemma-4-E2B-it-Q4_K_M.gguf
+      --ctx-size 131072
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+
+  qwen3.5-2b-gguf:
+    name: "Qwen3.5 2B"
+    description: "Qwen3.5-2B · llama.cpp · Q4_K_M · 16K"
+    cmd: |
+      ${llama}
+      -m /mnt/nvme8tb/Downloads/phone-models/Qwen3.5-2B-Q4_K_M.gguf
+      --ctx-size 16384
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+
+  mimo-v2.6-distill-9b-gguf:
+    name: "MiMo"
+    description: "MiMo-V2.6-Distill-Qwen-9B · llama.cpp · Q5_K_M · 256K"
+    metadata:
+      agent:
+        style: qwen
+        vision: false
+        efforts: []
+    cmd: |
+      ${llama}
+      -m ${blobs}/MiMo-V2.6-Distill-Qwen-9B-Q5_K_M.gguf
+      --ctx-size 262144
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --temp 0.6
+      --top-p 0.95
+      --top-k 20
+      --min-p 0.0
+      --reasoning-format deepseek
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+    ttl: 600
+
+  unrager-4b-gguf:
+    name: "Unrager Live"
+    description: "Unrager 4B · llama.cpp · Q8_0 · 32K"
+    cmd: |
+      ${llama}
+      -m ${blobs}/unrager-4b/unrager-4b-q8_0.gguf
+      --ctx-size 32768
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    ttl: 0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+
+  unrager-4b-default-gguf:
+    name: "Unrager"
+    description: "Unrager 4B Default · llama.cpp · Q4_K_M · 8K"
+    cmd: |
+      ${llama}
+      -m ${blobs}/unrager-4b-default/unrager-4b-q4_k_m.gguf
+      --ctx-size 8192
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+    ttl: 600
+
+  unrager-4b-default-up2-gguf:
+    name: "Unrager Strict"
+    description: "Unrager 4B Strict · llama.cpp · Q4_K_M · 8K"
+    cmd: |
+      ${llama}
+      -m ${blobs}/unrager-4b-default/unrager-4b-up2-q4_k_m.gguf
+      --ctx-size 8192
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+    ttl: 600
+
+  gemma4-26b-a4b-gguf:
+    name: "Gemma4 26B"
+    description: "Gemma 4 26B · llama.cpp · UD-Q4_K_M · 8K"
+    cmd: |
+      ${llama}
+      -m ${blobs}/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf
+      --ctx-size 8192
+      --parallel 4
+      --kv-unified
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --swa-full
+    # --swa-full keeps the whole sliding-window cache, so unrager's filter prompt is
+    # computed once and reused for every post (1 s -> 0.3 s per post). ~18 GB VRAM.
+    env:
+      - GGML_CUDA_DISABLE_GRAPHS=1
+    ttl: 600
+
+groups:
+  phone-twins:
+    swap: false
+    exclusive: false
+    persistent: true
+    members:
+      - "qwen3-4b-instruct-gguf"
+      - "gpulens-helper"
+      - "qwen3-4b-thinking-gguf"
+      - "qwen3-1_7b-gguf"
+      - "qwen3-0_6b-gguf"
+      - "lfm2-1_2b-gguf"
+      - "gemma3-1b-gguf"
+      - "qwen3.5-2b-gguf"
+      - "lfm2_5-2_6b-gguf"
+
+  unrager-filter:
+    swap: false
+    exclusive: false
+    persistent: true
+    members:
+      - "unrager-4b-gguf"
+      - "optimus-crime"

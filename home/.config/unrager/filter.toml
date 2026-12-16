@@ -1,0 +1,32 @@
+# unrager rage filter rubric.
+# Edit the topics freely; verdicts recache automatically when the rubric changes.
+
+drop_topics = [
+    "american electoral politics, presidents, congress, partisan fights",
+    "war, military conflict, battlefield footage, casualty counts, geopolitical saber-rattling",
+    "gender wars, men-vs-women discourse, trad-vs-feminist fights",
+    "trans and LGBTQ culture-war framing",
+    "uber-nationalism, flag-waving identity politics of any country",
+    "migrants and refugees in europe framed as a crisis or threat",
+    "systemic abuse framing (institutional predators, coverups, mass-victim narratives)",
+    "race-based outrage, racial grievance framing",
+    "economic fearmongering: tariff panic, inflation doom, market-crash prophecies, recession scaremongering, trade-war catastrophizing",
+    "crypto and NFT shilling, pump-and-dump hype, rug-pull drama",
+    "celebrity and influencer cancellation drama, parasocial outrage",
+    "rage-bait reply farming, ratio threads, deliberately inflammatory hot takes designed to farm engagement, ALL-CAPS or emoji-spammed rants, shouty call-to-action posts",
+    "politicians, heads of state, government officials, EU commissioners, members of parliament — any tweet BY or primarily ABOUT a political figure",
+    "X/Twitter creator payouts, ad revenue sharing, monetization complaints, impressions-farming-for-money discourse, payout screenshots",
+    "Finnish political commentary, and politics in general",
+    "NVIDIA and Jensen unless he's reinstated as CEO.  Don't hide his own tweets",
+    "Grand Theft Auto 6 or GTA VI or GTA 6",
+]
+extra_guidance = "KEEP technical, scientific, art, music, sports, personal-life, and humor tweets that only mention these topics in passing. KEEP genuine AI research, product announcements, and thoughtful critique. HIDE if the topic IS the point of the tweet. A tweet framed as humor or gossip is still HIDE if the underlying subject is war, conflict, activism, or gender outrage. Do not let comedic tone override the topic match."
+strictness = "balanced"
+
+[llm]
+backend = "openai"
+model = "optimus-crime"
+filter_model = "unrager-4b-gguf"
+quick_model = "unrager-4b-gguf"
+host = "http://localhost:8081"
+timeout_seconds = 120

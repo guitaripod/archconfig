@@ -1,0 +1,77 @@
+machine = "arch"
+
+[telegram]
+env_file = "~/.config/storebot/secrets.env"
+token_key = "STOREBOT_TOKEN"
+chat_key = "STOREBOT_CHAT_IDS"
+
+[digest]
+local = ["repos", "units", "pacman", "models", "sales", "watch"]
+stored = ["disk", "clones"]
+always_on = "Sun"
+
+[[digest.remotes]]
+name = "mac"
+ssh = "mac"
+rounds = "~/.cargo/bin/rounds"
+run = ["repos", "units", "releases"]
+stored = ["disk"]
+
+[routine.clones]
+developer = 1484270247
+ignore = [6801019970, 6739711051]
+
+[[routine.clones.apps]]
+id = 6791660932
+terms = ["coding agent remote"]
+repo = "guitaripod/Tailscode"
+
+[[routine.clones.apps]]
+id = 6787493695
+terms = ["FLAC player"]
+repo = "guitaripod/flaccy"
+
+[[routine.clones.apps]]
+id = 6751730339
+terms = ["AI image maker"]
+repo = "guitaripod/pixie"
+
+[[routine.clones.apps]]
+id = 6787688416
+terms = ["animal identifier"]
+repo = "guitaripod/livingdex"
+
+[[routine.clones.apps]]
+id = 6779927672
+terms = ["Peppol e-invoice"]
+repo = "guitaripod/PayDay"
+match_name = false
+
+[[routine.clones.apps]]
+id = 6777952645
+terms = ["voice translator"]
+repo = "guitaripod/psybeam"
+
+[[routine.clones.apps]]
+id = 6822066419
+brand = "Crucible"
+terms = ["Plex client"]
+repo = "guitaripod/Crucible"
+
+[[routine.clones.apps]]
+id = 6784940198
+terms = ["Twitch client"]
+repo = "guitaripod/embr"
+
+[[routine.clones.apps]]
+id = 6746733380
+terms = ["world religions"]
+repo = "guitaripod/appofthedead"
+
+[routine.buyers]
+llm_model = "optimus-crime"
+
+[routine.buyers.telegram]
+env_file = "~/.config/rounds/buyers.env"
+token_key = "BUYERS_BOT_TOKEN"
+chat_key = "BUYERS_CHAT_ID"

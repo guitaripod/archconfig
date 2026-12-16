@@ -1,0 +1,28 @@
+name = "arch"
+port = 32500
+plex_url = "http://127.0.0.1:32400"
+machine_identifier = "76029636e24882b063441256339d2cc4d0921a36"
+owner = "marcusziade"
+policy = "my-plex-home"
+libraries = []
+path_map = []
+
+[model]
+url = "http://127.0.0.1:8081/v1"
+name = "optimus-crime"
+context = 524288
+
+[sports]
+on = true
+libraries = [
+    "4",
+    "3",
+]
+agreed = "your SearXNG at http://127.0.0.1:8888, which asks the search engines it is set to use"
+
+[sports.kinds]
+3 = "adult"
+
+[sports.engine]
+kind = "searxng"
+url = "http://127.0.0.1:8888"

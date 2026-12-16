@@ -67,7 +67,7 @@ Review `git diff`, then commit and push.
 | Emulators | RPCS3 with per-game configs, PCSX2, Dolphin, Cemu (arch) |
 | Security | [LAN firewall table](etc/host-fw.nft), key-only sshd, kptr_restrict; tailnet-only Samba (arch) |
 | Power | performance governor and NVIDIA power limit (arch) |
-| AI agents | per-host [Claude Code rules](home/.claude/rules), [opencode](home/.config/opencode/machines) and [delegate](home/.config/delegate/machines) overlays; global config in [claudeconfig](https://github.com/guitaripod/claudeconfig) |
+| AI agents | per-host [Claude Code rules](home/.claude/rules), [opencode](home/.config/opencode/machines) and [delegate](home/.config/delegate/machines) overlays; global config in [claudeconfig](https://github.com/guitaripod/claudeconfig); local-model stack configs for llama-swap, qbt-sorter, nouto, nalka, rounds, shotcaller, unrager and crucible-server in [`home/.config/`](home/.config) |
 | Browser | [`apps/vivaldi-zoom-step`](apps/vivaldi-zoom-step), an unpacked Vivaldi extension loaded from this path; [FrankerFaceZ settings](apps/ffz-settings.json) |
 
 ## Scripts

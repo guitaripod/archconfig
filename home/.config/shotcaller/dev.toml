@@ -1,0 +1,23 @@
+[server]
+game_dir = "/mnt/nvme8tb/iw4x-server-dev/game"
+rcon_port = 28962
+
+[llm]
+base_url = "http://127.0.0.1:8081/v1"
+model = "optimus-crime"
+
+[maps]
+rotation = ["mp_afghan","mp_alpha","mp_backlot","mp_bloc","mp_bloc_sh","mp_bog_sh","mp_boneyard","mp_bravo","mp_brecourt","mp_broadcast","mp_carentan","mp_cargoship","mp_cargoship_sh","mp_checkpoint","mp_citystreets","mp_convoy","mp_countdown","mp_crash_snow","mp_crash_tropical","mp_cross_fire","mp_derail","mp_dome","mp_estate","mp_estate_tropical","mp_farm","mp_favela","mp_fav_tropical","mp_firingrange","mp_hardhat","mp_highrise","mp_invasion","mp_killhouse","mp_nightshift","mp_nuked","mp_paris","mp_pipeline","mp_plaza2","mp_quarry","mp_rundown","mp_rust","mp_rust_long","mp_seatown","mp_shipment","mp_shipment_long","mp_showdown","mp_storm_spring","mp_subbase","mp_terminal","mp_underground","mp_underpass","mp_village"]
+
+[gating]
+reports_dir = "~/.local/share/shotcaller/reports"
+
+[journal]
+path = "~/.local/share/shotcaller/dev-journal.jsonl"
+
+[llm.extra_body.chat_template_kwargs]
+enable_thinking = false
+
+[cadence]
+squad_s = 10.0
+chat_gap_s = 12.0

@@ -1,0 +1,71 @@
+[calendar]
+busy_from = "16:30"
+busy_until = "21:00"
+
+[diet]
+exclude = []
+require = []
+
+[home]
+language = "en"
+lat = 60.1699
+lon = 24.9384
+timezone = "Europe/Helsinki"
+
+[limits]
+max_eta_min = 45
+month_max_eur = 300.0
+order_max_eur = 30.0
+radius_km = 5.0
+
+[llm]
+enabled = true
+model = "optimus-crime"
+timeout_secs = 20
+url = "http://localhost:8081/v1/chat/completions"
+
+[schedule]
+days = [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun",
+]
+dinner = "17:15"
+feedback_at = "12:00"
+lead_minutes = 30
+
+[scoring]
+deal = 0.05
+eta = 0.2
+novelty = 0.05
+price = 0.2
+rating = 0.3
+taste = 0.2
+
+[serve]
+bind = "127.0.0.1:4110"
+
+[telegram]
+chat_id = 264546885
+
+[variety]
+explore_min_rating = 9.0
+explore_min_volume = 200
+no_repeat_days = 5
+
+[watch]
+end_hour = 21
+max_venues = 20
+start_hour = 10
+
+[wolt]
+background_pace_ms = 1500
+interactive_concurrency = 4
+user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+
+[notify]
+only_orders = true
