@@ -227,12 +227,12 @@ models:
 
   nemochonk-nano-95b-a7b-nvfp4-gguf:
     name: "Nano"
-    description: "NemoChonk-Nano-95B-A7B-Preview · llama.cpp · NVFP4 · MTP · 128K"
+    description: "NemoChonk-Nano-95B-A7B-Preview · llama.cpp · NVFP4 · MTP · 256K"
     metadata:
       agent:
         style: gptoss
         efforts: ["low", "high", "max"]
-        context: 131072
+        context: 65536
         vision: false
     env:
       - LLAMA_ARG_CACHE_RAM=0
@@ -241,9 +241,8 @@ models:
       ${llama-nano}
       -m ${blobs}/nemochonk-nano-nvfp4/NemoChonk-Nano-95B-A7B-Preview-NVFP4-MTP.gguf
       --mmproj ${blobs}/nemochonk-nano-nvfp4/mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf
-      --ctx-size 131072
+      --ctx-size 262144
       --parallel 4
-      --kv-unified
       --batch-size 2048
       --ubatch-size 512
       --cache-type-k q8_0
