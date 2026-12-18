@@ -258,24 +258,6 @@
             }
           }
         },
-        "nemochonk-nano-95b-a7b-nvfp4-gguf": {
-          "name": "Nano",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": false,
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          },
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
         "nemotron-3.5-bolt-74b-a9b-24gb-gguf": {
           "name": "Bolt",
           "reasoning": true,
