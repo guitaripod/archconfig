@@ -30,6 +30,14 @@ macros:
     --flash-attn on
     --jinja
     --threads 8
+  llama-nano: >
+    /mnt/nvme8tb/llama-build/llama.cpp-nano/build/bin/llama-server
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 999
+    --flash-attn on
+    --jinja
+    --threads 8
   llama-qwen4: >
     /mnt/nvme8tb/llama-build/llama.cpp-qwen4/build/bin/llama-server
     --host 127.0.0.1
@@ -215,6 +223,33 @@ models:
       --tool-call-parser qwen3_coder
       --reasoning-parser qwen3
     cmdStop: docker stop vllm-groot
+    ttl: 600
+
+  nemochonk-nano-95b-a7b-nvfp4-gguf:
+    name: "Nano"
+    description: "NemoChonk-Nano-95B-A7B-Preview · llama.cpp · NVFP4 · MTP · 128K"
+    metadata:
+      agent:
+        style: gptoss
+        efforts: ["low", "high", "max"]
+        context: 131072
+        vision: false
+    env:
+      - LLAMA_ARG_CACHE_RAM=0
+      - LD_LIBRARY_PATH=/mnt/nvme8tb/llama-build/llama.cpp-nano/build/bin
+    cmd: |
+      ${llama-nano}
+      -m ${blobs}/nemochonk-nano-nvfp4/NemoChonk-Nano-95B-A7B-Preview-NVFP4-MTP.gguf
+      --mmproj ${blobs}/nemochonk-nano-nvfp4/mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf
+      --ctx-size 131072
+      --parallel 4
+      --kv-unified
+      --batch-size 2048
+      --ubatch-size 512
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --spec-type draft-mtp
+      --spec-draft-n-max 3
     ttl: 600
 
   nemotron-3.5-bolt-74b-a9b-24gb-gguf:
