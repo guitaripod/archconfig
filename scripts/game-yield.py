@@ -30,6 +30,11 @@ tailscode-server 1.64.0 and later has game mode ("Free my fast cores while I pla
 Steam launch itself and keeps its own work on the E-cores while one runs. When its /cores answer
 carries `game`, that is the one word on whether a game runs, so turning game mode off in the app
 turns it off here too; only an older or silent server leaves the look at /proc to this script.
+
+While a game runs the agents' local model servers (llama-swap, ComfyUI; GAME_YIELD_MODEL_UNITS
+overrides the list) go on the E-cores too: every agent turn on a local model spends their CPU
+threads, so leaving them out let agent work keep the fast cores the switch promised the game.
+Outside a game they are never touched, and the game's end hands them every CPU again.
 """
 
 from __future__ import annotations
@@ -44,6 +49,7 @@ import urllib.request
 
 SERVER_UNITS = ("tailscode-server.service", "claude-bridge.service")
 DEFAULT_UNITS = SERVER_UNITS + ("opencode-serve.service", "omp-bridge.service")
+MODEL_UNITS = ("llama-swap.service", "comfyui.service")
 SERVER_CONFIG = os.path.expanduser("~/.tailscode-server/config.env")
 POLL_SECONDS = 3.0
 GAME_MARKER = b"SteamLaunch"
@@ -158,6 +164,7 @@ def _pin(units: tuple[str, ...], cpus: set[int], only_from: set[int] | None = No
 def main() -> int:
     units = tuple(os.environ.get("GAME_YIELD_UNITS", "").split()) or DEFAULT_UNITS
     always = os.environ.get("GAME_YIELD_ALWAYS") == "1"
+    model_units = tuple(os.environ.get("GAME_YIELD_MODEL_UNITS", "").split()) or MODEL_UNITS
     e_cores = _cpu_list("/sys/devices/cpu_atom/cpus")
     every_cpu = _cpu_list("/sys/devices/system/cpu/online")
     if not e_cores:
@@ -171,20 +178,23 @@ def main() -> int:
     def release(*_: object) -> None:
         if lent:
             _pin(units, every_cpu, only_from=lent)
-        _pin(units, every_cpu, only_from=e_cores)
+        _pin(units + model_units, every_cpu, only_from=e_cores)
         sys.exit(0)
 
     signal.signal(signal.SIGTERM, release)
     signal.signal(signal.SIGINT, release)
-    _pin(units, every_cpu, only_from=e_cores)
+    _pin(units + model_units, every_cpu, only_from=e_cores)
     said = ""
+    was_game = False
     while True:
         server = _server_cores()
         game = bool(server["game"].get("playing")) if server and isinstance(server.get("game"), dict) else _game_running()
         away = bool(server and server.get("yielding") and (server.get("away") or {}).get("isAway"))
+        if was_game and not game:
+            _pin(model_units, every_cpu, only_from=e_cores)
         if game:
-            _pin(units, e_cores)
-            state = "game running: agent builds on E-cores"
+            _pin(units + model_units, e_cores)
+            state = "game running: agent builds and local models on E-cores"
         elif server is None:
             if always:
                 _pin(units, e_cores)
@@ -210,6 +220,7 @@ def main() -> int:
                 f"here: agent builds on E-cores{f' and {extra} lent CPUs' if extra else ''}, as the server's switch says"
                 if keep_free
                 else "switch off or away: agent builds on all CPUs")
+        was_game = game
         confined = game or always or bool(server and server.get("yielding"))
         if state != said:
             said = state
