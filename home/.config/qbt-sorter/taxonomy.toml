@@ -12,6 +12,11 @@ unsorted = "/mnt/nvme8tb/Downloads"
 min_confidence = 0.6
 notify = true
 
+# Each torrent on these disks uploads at most this fast. A spinning disk serves about
+# a hundred random reads a second, and a few fast peers use all of them. 0 turns it off.
+slow_disks = ["/mnt/stuff2"]
+slow_disk_upload_kib = 1024
+
 [model]
 url = "http://localhost:8081/v1/chat/completions"
 name = "optimus-crime"
