@@ -94,7 +94,7 @@ mkdir -p "$HOME/.claude/rules"
 for rule in "$DOTFILES"/.claude/rules/*.md; do
     name="$(basename "$rule")"
     case "$name" in
-        arch.md|local-models.md|zvec-grep.md)
+        arch.md)
             if [[ "$HOST" != arch ]]; then
                 rm -f "$HOME/.claude/rules/$name"
                 echo "  Skipped: $name (arch only)"

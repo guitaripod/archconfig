@@ -621,6 +621,7 @@
     }
   },
   "instructions": [
-    "~/.claude/rules/*.md"
+    "~/.claude/rules/*.md",
+    "~/dotfiles/home/.config/opencode/instructions/*.md"
   ]
 }
