@@ -1,0 +1,8 @@
+[Unit]
+Description=Prune regenerable files on the mac
+Documentation=https://github.com/guitaripod/macconfig
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ssh -o BatchMode=yes -o ConnectTimeout=20 mac /bin/bash macconfig/scripts/disk-maintenance.sh
+TimeoutStartSec=20min
