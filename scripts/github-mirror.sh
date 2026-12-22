@@ -19,7 +19,9 @@ MIN_REPO_PERCENT=90
 TARGETS=(drive mac)
 SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=10)
 RSYNC_COMMON=(-rt --modify-window=2 --omit-dir-times --timeout=600 "--exclude=/$SENTINEL")
-BACKUP_FLAGS=(--token-from-gh --incremental --all --releases --assets --private --fork --bare --lfs --wikis
+# People can delete what they wrote on the Bug Board, so these two repos are never copied anywhere.
+NEVER_KEPT=(midgar-bugs midgar-bugs-alone)
+BACKUP_FLAGS=(--exclude "${NEVER_KEPT[@]}" --token-from-gh --incremental --all --releases --assets --private --fork --bare --lfs --wikis
     --no-prune --throttle-limit 100 --throttle-pause 60 --retries 8)
 
 now() { date +%s; }
