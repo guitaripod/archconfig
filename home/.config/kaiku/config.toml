@@ -54,3 +54,8 @@ ready = 3
 drawn = { days = 21, gigabytes = 12 }
 recordings = { days = 120, gigabytes = 60 }
 music = { days = 180, gigabytes = 3 }
+
+# Where my screen recordings lie. A wish like "the night sky in Solar Beam" is made from these.
+[footage]
+folders = ["/mnt/nvme8tb/Clips", "~/Dev/midgar/web/midgarcorp/public/screenshots", "~/Dev/midgar/apps"]
+leave_out = ["Studio opening on iPhone", "Studio user interface"]
