@@ -14,6 +14,13 @@ name = "qwen3.5-9b-eyes"
 listen = "127.0.0.1:4121"
 address = "https://kaiku.midgarcorp.cc"
 
+# Who I am on every platform, for the studio's "Accounts" page.
+[places]
+name = "Midgar"
+handle = "midgarcorp"
+link = "https://midgarcorp.cc"
+picture = "/mnt/nvme8tb/Pictures/Midgar profile picture.png"
+
 [apps]
 developer = 1484270247
 registry = "~/Dev/midgar/registry/apps"
