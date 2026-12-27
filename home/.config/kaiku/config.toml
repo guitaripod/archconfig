@@ -10,6 +10,10 @@ only_if_loaded = true
 url = "http://localhost:8081/v1"
 name = "qwen3.5-9b-eyes"
 
+[web]
+listen = "127.0.0.1:4121"
+address = "https://kaiku.midgarcorp.cc"
+
 [apps]
 developer = 1484270247
 registry = "~/Dev/midgar/registry/apps"
@@ -32,6 +36,14 @@ seam = [0.505, 0.395]
 url = "http://127.0.0.1:7777"
 handle = "guitaripod"
 
+# ACE Music composes a new piece for every film. While a game runs it is left alone.
+[music]
+url = "http://127.0.0.1:23765"
+start = "systemctl --user start acemusic"
+hold = "pgrep -f '[S]teamLaunch'"
+ready = 3
+
 [keep]
 drawn = { days = 21, gigabytes = 12 }
 recordings = { days = 120, gigabytes = 60 }
+music = { days = 180, gigabytes = 3 }
