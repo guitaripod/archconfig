@@ -1,0 +1,37 @@
+listen = "127.0.0.1:4120"
+data = "/mnt/nvme8tb/kaiku"
+
+[writer]
+url = "http://localhost:8081/v1"
+name = "optimus-crime"
+only_if_loaded = true
+
+[eyes]
+url = "http://localhost:8081/v1"
+name = "qwen3.5-9b-eyes"
+
+[apps]
+developer = 1484270247
+registry = "~/Dev/midgar/registry/apps"
+page = "https://midgarcorp.cc/{slug}/"
+
+# Where Pixie shows a photo on its screen, in shares of the screen. The same in every recording.
+[apps.reveal.6751730339]
+x = 0.49983
+y = 0.48097
+width = 0.466
+height = 0.2871
+turn = 21.86
+onto = { x = 0.5, y = 0.5, width = 1.0 }
+picture = [0.0, 0.0748, 1.0, 0.616]
+top = [0.133, 0.175]
+bottom = [0.701, 0.65]
+seam = [0.505, 0.395]
+
+[posts]
+url = "http://127.0.0.1:7777"
+handle = "guitaripod"
+
+[keep]
+drawn = { days = 21, gigabytes = 12 }
+recordings = { days = 120, gigabytes = 60 }

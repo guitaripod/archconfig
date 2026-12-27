@@ -163,13 +163,14 @@ link_file "$DOTFILES/.config/mpv/input.conf" "$HOME/.config/mpv/input.conf"
 link_file "$DOTFILES/.config/mpv/scripts" "$HOME/.config/mpv/scripts"
 
 if [[ "$HOST" == arch ]]; then
-    for app in llama-swap qbt-sorter nouto nalka rounds shotcaller unrager crucible-server; do
+    for app in llama-swap qbt-sorter nouto nalka kaiku rounds shotcaller unrager crucible-server; do
         mkdir -p "$HOME/.config/$app"
     done
     link_file "$DOTFILES/.config/llama-swap/config.yaml" "$HOME/.config/llama-swap/config.yaml"
     link_file "$DOTFILES/.config/qbt-sorter/taxonomy.toml" "$HOME/.config/qbt-sorter/taxonomy.toml"
     link_file "$DOTFILES/.config/nouto/selection.toml" "$HOME/.config/nouto/selection.toml"
     link_file "$DOTFILES/.config/nalka/config.toml" "$HOME/.config/nalka/config.toml"
+    link_file "$DOTFILES/.config/kaiku/config.toml" "$HOME/.config/kaiku/config.toml"
     link_file "$DOTFILES/.config/rounds/config.toml" "$HOME/.config/rounds/config.toml"
     link_file "$DOTFILES/.config/shotcaller/shotcaller.toml" "$HOME/.config/shotcaller/shotcaller.toml"
     link_file "$DOTFILES/.config/shotcaller/dev.toml" "$HOME/.config/shotcaller/dev.toml"
