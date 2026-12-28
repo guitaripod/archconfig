@@ -6,6 +6,11 @@ url = "http://localhost:8081/v1"
 name = "optimus-crime"
 only_if_loaded = true
 
+# Looks at pictures for as long as the big model cannot.
+[looker]
+url = "claude"
+name = "opus"
+
 [eyes]
 url = "http://localhost:8081/v1"
 name = "qwen3.5-9b-eyes"
@@ -25,6 +30,15 @@ picture = "/mnt/nvme8tb/Pictures/Midgar serpent logo, pink.png"
 developer = 1484270247
 registry = "~/Dev/midgar/registry/apps"
 page = "https://midgarcorp.cc/{slug}/"
+
+# My own dashboard. Nobody else can get it.
+[[apps.own]]
+id = "libra"
+name = "Libra"
+about = "The dashboard I built for my own app company: what my apps earn, who uses them, their ranks and reviews, and the Crystarium, a tower of crystals in a lake that lights up day by day with how much of a month of living my apps pay for."
+icon = "~/dotfiles/home/.config/kaiku/libra.png"
+accent = "#3FD07F"
+line = "Made by Midgar"
 
 # Where Pixie shows a photo on its screen, in shares of the screen. The same in every recording.
 [apps.reveal.6751730339]
@@ -51,7 +65,7 @@ hold = "pgrep -f '[S]teamLaunch'"
 ready = 3
 
 [keep]
-drawn = { days = 21, gigabytes = 12 }
+drawn = { days = 21, gigabytes = 4 }
 recordings = { days = 120, gigabytes = 60 }
 music = { days = 180, gigabytes = 3 }
 
@@ -59,3 +73,26 @@ music = { days = 180, gigabytes = 3 }
 [footage]
 folders = ["/mnt/nvme8tb/Clips", "~/Dev/midgar/web/midgarcorp/public/screenshots", "~/Dev/midgar/apps"]
 leave_out = ["Studio opening on iPhone", "Studio user interface"]
+
+# What no recording shows, my Mac films in a simulator, and Claude directs.
+[filming]
+host = "mac"
+device = "iPhone 17 Pro"
+takes = "/mnt/nvme8tb/Clips"
+
+# `-life` fills in made-up costs.
+[[filming.apps]]
+id = "libra"
+slug = "libra"
+repo = "~/Dev/midgar"
+ref = "origin/master"
+folder = "ops/libra"
+shared = ["packages"]
+project = "ios"
+scheme = "Libra"
+bundle = "com.guitaripod.libra"
+prepare = "sed -i '' 's/^targets=.*/targets=(aarch64-apple-ios-sim)/' scripts/build-core.sh && scripts/build-core.sh"
+always = ["-mode", "demo", "-life", "<7b226c6976696e67223a20323030302c202270656e73696f6e223a20333630302c2022636f6d70616e79223a20313230307d>"]
+
+[filming.notes]
+libra = "`-LibraOpen crystarium` opens the Crystarium directly. Every number in the demo is made up."
