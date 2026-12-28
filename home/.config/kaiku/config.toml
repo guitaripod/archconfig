@@ -36,6 +36,10 @@ developer = 1484270247
 registry = "~/Dev/midgar/registry/apps"
 page = "https://midgarcorp.cc/{slug}/"
 
+# What every caption about an app ends with.
+[apps.notes]
+6822066419 = "Films: Blender Studio, CC BY."
+
 # My own dashboard. Nobody else can get it.
 [[apps.own]]
 id = "libra"
@@ -119,7 +123,7 @@ prepare = "python3 ~/Dev/marketing-art/kaiku-crucible/prepare.py"
 6822066419 = """
 Crucible is a player for one's own Plex library, on Apple TV, iPhone and iPad. What sells it is the player, so film that. No fight card, no achievements, no year in review, no card collections, unless exactly that was asked for.
 Env for every launch: CRUCIBLE_DEMO=pro, CRUCIBLE_FRESH=1, CRUCIBLE_NO_PROMPTS=1, on Apple TV also CRUCIBLE_STYLE=dark. No server or account may ever be signed in to. A film plays, so always pace: life. Hold the iPad sideways, and the iPhone upright or sideways.
-The demo has five real films with sound tracks and stills, open movies by Blender Studio (CC BY 4.0, so say "Films: Blender Studio" in about). Their keys: 1002 Singularity, 6:31, the most colourful thing in the library from 2:00 to 4:40, a small purple creature among glowing plants and a tear in space; 1001 Charge, 4:23, live action look, sparks and blue lightning from 1:10 to 1:26; 1003 Spring, 7:44, painterly mountains, light at 4:09 and clouds at 5:51; the show 2001 "Open Shorts" with the episodes 4001 Wing It!, a cat in a rocket, whose title and Skip Intro run from 0:01 to 0:09, and 4002 Llamigos. Everything else plays one dull test clip: never play it.
+The demo has five real films with sound tracks and stills, open movies by Blender Studio. Their keys: 1002 Singularity, 6:31, the most colourful thing in the library from 2:00 to 4:40, a small purple creature among glowing plants and a tear in space; 1001 Charge, 4:23, live action look, sparks and blue lightning from 1:10 to 1:26; 1003 Spring, 7:44, painterly mountains, light at 4:09 and clouds at 5:51; the show 2001 "Open Shorts" with the episodes 4001 Wing It!, a cat in a rocket, whose title and Skip Intro run from 0:01 to 0:09, and 4002 Llamigos. Everything else plays one dull test clip: never play it.
 Go straight into a film with CRUCIBLE_WALK. Apple TV: "2:picturefirst=on,2.5:play=1002@126" (key@second), settle 12. iPhone and iPad: "2:picturefirst=on,2.5:title=1002,3.5:play", settle 13; that starts 1002 at 2:06 and 1001 at 1:10, and an episode with "2.5:title=4001:episode,4:play", settle 8.5. For the first seconds a line of help stands under the picture, so keep to these settle times.
 Worth showing, and what does it:
 - Picture First: nothing lies over the picture. Slide across it on iPhone and iPad and the film itself runs along under the finger, not a tiny thumbnail; let go and it plays on from there. On iPad, drag from [300,450] to [800,450] in 1.5 seconds. On Apple TV press playpause first, then swipe by [900,0] in 1.6 seconds, back by [-500,0]. This is the most striking thing it does.
