@@ -75,10 +75,11 @@ music = { days = 180, gigabytes = 3 }
 folders = ["/mnt/nvme8tb/Clips", "~/Dev/midgar/web/midgarcorp/public/screenshots", "~/Dev/midgar/apps"]
 leave_out = ["Studio opening on iPhone", "Studio user interface"]
 
-# What no recording shows, my Mac films in a simulator, and Claude directs.
+# A wish is always filmed anew: on my Mac, in simulators and in a hidden copy of the Mac app, and Claude directs.
 [filming]
 host = "mac"
 device = "iPhone 17 Pro"
+tablet = "iPad Pro 11-inch (M5)"
 takes = "/mnt/nvme8tb/Clips"
 
 # `-life` fills in made-up costs.
@@ -95,5 +96,24 @@ bundle = "com.guitaripod.libra"
 prepare = "sed -i '' 's/^targets=.*/targets=(aarch64-apple-ios-sim)/' scripts/build-core.sh && scripts/build-core.sh"
 always = ["-mode", "demo", "-life", "<7b226c6976696e67223a20323030302c202270656e73696f6e223a20333630302c2022636f6d70616e79223a20313230307d>"]
 
+# Studio talks to a computer that paints. A stand-in on the Mac hands back six pictures I painted before.
+[[filming.apps]]
+id = "6791660932"
+always = ["--demo"]
+beside = [{ run = "bash ~/Dev/marketing-art/kaiku-studio/stand-in.sh", answers = "http://127.0.0.1:8216/system_stats" }]
+
 [filming.notes]
+6791660932 = """
+Studio makes pictures with an image model on the person's own computer. A stand-in for that computer runs on localhost while you film. It costs nothing, paints for real to the eye, with a sketch that grows sharp, and is there to be used as often as you like. It hands back the picture whose words are closest to the prompt, so ask only for these six, in these words or the first half of them:
+whale (portrait): a giant glowing whale swimming through a starry sky above a sleeping village, bioluminescent blue and violet
+koi (portrait): neon koi fish swimming through a rainy Tokyo alley at night, reflections in pink and cyan
+parrot (portrait): a macaw made of splashing paint, vivid colors on black
+astronaut (square): an astronaut sitting in a field of giant colorful flowers under a purple sky
+balloons (landscape): hot air balloons over pink rock valleys at sunrise, golden light, huge sense of scale
+island (landscape): a floating island with a waterfall and a tiny house, bright turquoise sky, warm sunset clouds
+Every port has the other five on its shelf already. Ports 8201 to 8206, in the order whale, koi, balloons, astronaut, parrot, island, paint in 5 seconds: use them on the Mac, which is filmed at life speed. Ports 8211 to 8216, in the same order, take 20 seconds: use them on the iPhone and the iPad, which are filmed four times slower, so that it looks like 5 there too.
+On the Mac, args --open studio with env TAILSCODE_DEMO_ONLY=1, TAILSCODE_IMAGE_ENDPOINT=http://localhost:PORT and TAILSCODE_IMAGE_PROMPT opens Studio and paints that prompt at once. TAILSCODE_IMAGE_SUBMIT=0 only fills it in.
+On the iPhone and the iPad, env TAILSCODE_IMAGE_ENDPOINT and TAILSCODE_OPEN_IMAGE, both http://localhost:PORT, with TAILSCODE_IMAGE_PROMPT opens Studio about 3 seconds after the start and paints at once. Set TAILSCODE_IMAGE_ASPECT to the picture's shape there: portrait, square or landscape. While it paints, the picture grows inside a glowing portal, which is the most beautiful thing in the app, and lands with a flash: always show all of it on these two, from the first sparks to the finished picture. Several prompts are split by |.
+Never use any other computer or port, and never the machines of the person who owns this Mac.
+"""
 libra = "`-LibraOpen crystarium` opens the Crystarium directly. Every number in the demo is made up."
