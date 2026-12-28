@@ -107,7 +107,16 @@ id = "6791660932"
 always = ["--demo"]
 beside = [{ run = "bash ~/Dev/marketing-art/kaiku-studio/stand-in.sh", answers = "http://127.0.0.1:8216/system_stats" }]
 
+# Its iPhone project lies in a folder of its own.
+[[filming.apps]]
+id = "6822066419"
+project = "ios"
+
 [filming.notes]
+6822066419 = """
+Env CRUCIBLE_DEMO=pro starts the demo from the welcome screen by itself, with a made-up library of films, shows and people. Always start the app with it: nothing else has anything to show, and no server or account may ever be signed in to. CRUCIBLE_OPEN starts on a screen; docs/ARCHITECTURE.md lists its launch switches under "DEBUG launch switches".
+There is no Apple TV to film it on. When one is asked for, show the iPhone and the iPad.
+"""
 6791660932 = """
 Studio makes pictures with an image model on the person's own computer. A stand-in for that computer runs on localhost while you film. It costs nothing, paints for real to the eye, with a sketch that grows sharp, and is there to be used as often as you like. It hands back the picture whose words are closest to the prompt, so ask only for these six, in these words or the first half of them:
 whale (portrait): a giant glowing whale swimming through a starry sky above a sleeping village, bioluminescent blue and violet
