@@ -107,15 +107,30 @@ id = "6791660932"
 always = ["--demo"]
 beside = [{ run = "bash ~/Dev/marketing-art/kaiku-studio/stand-in.sh", answers = "http://127.0.0.1:8216/system_stats" }]
 
-# Its iPhone project lies in a folder of its own.
+# Its iPhone and Apple TV projects lie in folders of their own. Its demo gets real films to play: open movies by Blender Studio.
 [[filming.apps]]
 id = "6822066419"
 project = "ios"
+tv_project = "tv"
+anew = true
+prepare = "python3 ~/Dev/marketing-art/kaiku-crucible/prepare.py"
 
 [filming.notes]
 6822066419 = """
-Env CRUCIBLE_DEMO=pro starts the demo from the welcome screen by itself, with a made-up library of films, shows and people. Always start the app with it: nothing else has anything to show, and no server or account may ever be signed in to. CRUCIBLE_OPEN starts on a screen; docs/ARCHITECTURE.md lists its launch switches under "DEBUG launch switches".
-There is no Apple TV to film it on. When one is asked for, show the iPhone and the iPad.
+Crucible is a player for one's own Plex library, on Apple TV, iPhone and iPad. What sells it is the player, so film that. No fight card, no achievements, no year in review, no card collections, unless exactly that was asked for.
+Env for every launch: CRUCIBLE_DEMO=pro, CRUCIBLE_FRESH=1, CRUCIBLE_NO_PROMPTS=1, on Apple TV also CRUCIBLE_STYLE=dark. No server or account may ever be signed in to. A film plays, so always pace: life. Hold the iPad sideways, and the iPhone upright or sideways.
+The demo has five real films with sound tracks and stills, open movies by Blender Studio (CC BY 4.0, so say "Films: Blender Studio" in about). Their keys: 1002 Singularity, 6:31, the most colourful thing in the library from 2:00 to 4:40, a small purple creature among glowing plants and a tear in space; 1001 Charge, 4:23, live action look, sparks and blue lightning from 1:10 to 1:26; 1003 Spring, 7:44, painterly mountains, light at 4:09 and clouds at 5:51; the show 2001 "Open Shorts" with the episodes 4001 Wing It!, a cat in a rocket, whose title and Skip Intro run from 0:01 to 0:09, and 4002 Llamigos. Everything else plays one dull test clip: never play it.
+Go straight into a film with CRUCIBLE_WALK. Apple TV: "2:picturefirst=on,2.5:play=1002@126" (key@second), settle 12. iPhone and iPad: "2:picturefirst=on,2.5:title=1002,3.5:play", settle 13; that starts 1002 at 2:06 and 1001 at 1:10, and an episode with "2.5:title=4001:episode,4:play", settle 8.5. For the first seconds a line of help stands under the picture, so keep to these settle times.
+Worth showing, and what does it:
+- Picture First: nothing lies over the picture. Slide across it on iPhone and iPad and the film itself runs along under the finger, not a tiny thumbnail; let go and it plays on from there. On iPad, drag from [300,450] to [800,450] in 1.5 seconds. On Apple TV press playpause first, then swipe by [900,0] in 1.6 seconds, back by [-500,0]. This is the most striking thing it does.
+- Skip: double on the right or left side of the picture on iPhone and iPad. On Apple TV hold key right for 3 seconds and it runs ahead, faster the longer it is held; click left or right for one skip.
+- A rule for every show: hold Skip Intro on iPhone or iPad for 1.2 seconds (rest 1 second first, and aim at the place, not the name) and choose Skip Automatically. From then on this show skips its intros by itself.
+- Hold the picture on iPhone or iPad for 1 second: everything a player can do opens at the finger, subtitles, audio, speed, quality, sleep timer, chapters.
+- Stream Info on Apple TV: swipe by [0,600], then key down, right, right. It says Direct Play, codec, bitrate and the sound track. People with a Plex server love this.
+- Leave Rate & Comments alone: in the demo it only asks to connect Trakt.
+- Pinch fills the screen on iPhone and iPad.
+- On an upright iPhone the picture stands in the upper half, and sliding a thumb over the black below it scrubs, so the hand never covers the film.
+On Apple TV the player has nothing on it that can be named: count presses. Leave its Chapters alone, they have no pictures here.
 """
 6791660932 = """
 Studio makes pictures with an image model on the person's own computer. A stand-in for that computer runs on localhost while you film. It costs nothing, paints for real to the eye, with a sketch that grows sharp, and is there to be used as often as you like. It hands back the picture whose words are closest to the prompt, so ask only for these six, in these words or the first half of them:
