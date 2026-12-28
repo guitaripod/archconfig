@@ -84,6 +84,11 @@ music = { days = 180, gigabytes = 3 }
 folders = ["/mnt/nvme8tb/Clips", "~/Dev/midgar/web/midgarcorp/public/screenshots", "~/Dev/midgar/apps"]
 leave_out = ["Studio opening on iPhone", "Studio user interface"]
 
+# Optimus Crime has the ideas while nothing is played.
+[thinking]
+ready = 8
+hold = "pgrep -f '[S]teamLaunch'"
+
 # A wish is always filmed anew: on my Mac, in simulators and in a hidden copy of the Mac app, and Claude directs.
 [filming]
 host = "mac"
