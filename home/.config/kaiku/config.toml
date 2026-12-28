@@ -39,6 +39,7 @@ about = "The dashboard I built for my own app company: what my apps earn, who us
 icon = "~/dotfiles/home/.config/kaiku/libra.png"
 accent = "#3FD07F"
 line = "Made by Midgar"
+note = "The numbers are demo data."
 
 # Where Pixie shows a photo on its screen, in shares of the screen. The same in every recording.
 [apps.reveal.6751730339]
