@@ -15,6 +15,11 @@ name = "opus"
 url = "http://localhost:8081/v1"
 name = "qwen3.5-9b-eyes"
 
+# Pennyroyal does everything by itself for a film without Claude. It sees and it uses tools.
+[local]
+url = "http://localhost:8081/v1"
+name = "pennyroyal"
+
 [web]
 listen = "127.0.0.1:4121"
 address = "https://kaiku.midgarcorp.cc"
@@ -112,7 +117,7 @@ astronaut (square): an astronaut sitting in a field of giant colorful flowers un
 balloons (landscape): hot air balloons over pink rock valleys at sunrise, golden light, huge sense of scale
 island (landscape): a floating island with a waterfall and a tiny house, bright turquoise sky, warm sunset clouds
 Every port has the other five on its shelf already. Ports 8201 to 8206, in the order whale, koi, balloons, astronaut, parrot, island, paint in 5 seconds: use them on the Mac, which is filmed at life speed. Ports 8211 to 8216, in the same order, take 20 seconds: use them on the iPhone and the iPad, which are filmed four times slower, so that it looks like 5 there too.
-On the Mac, args --open studio with env TAILSCODE_DEMO_ONLY=1, TAILSCODE_IMAGE_ENDPOINT=http://localhost:PORT and TAILSCODE_IMAGE_PROMPT opens Studio and paints that prompt at once. TAILSCODE_IMAGE_SUBMIT=0 only fills it in.
+On the Mac, args --open studio with env TAILSCODE_DEMO_ONLY=1, TAILSCODE_IMAGE_ENDPOINT=http://localhost:PORT and TAILSCODE_IMAGE_PROMPT opens Studio and paints that prompt at once. TAILSCODE_IMAGE_SUBMIT=0 only fills it in. Always start it with --open studio: without it a Welcome window names the real computer, which must never be filmed.
 On the iPhone and the iPad, env TAILSCODE_IMAGE_ENDPOINT and TAILSCODE_OPEN_IMAGE, both http://localhost:PORT, with TAILSCODE_IMAGE_PROMPT opens Studio about 3 seconds after the start and paints at once. Set TAILSCODE_IMAGE_ASPECT to the picture's shape there: portrait, square or landscape. While it paints, the picture grows inside a glowing portal, which is the most beautiful thing in the app, and lands with a flash: always show all of it on these two, from the first sparks to the finished picture. Several prompts are split by |.
 Never use any other computer or port, and never the machines of the person who owns this Mac.
 """
