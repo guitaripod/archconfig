@@ -30,6 +30,8 @@ name = "Midgar"
 handle = "midgarcorp"
 link = "https://midgarcorp.cc"
 picture = "/mnt/nvme8tb/Pictures/Midgar serpent logo, pink.png"
+# Libra on the phone says when a film is mine to post, as on TikTok.
+tell = "/home/marcus/.cargo/bin/libra tell"
 
 [apps]
 developer = 1484270247
