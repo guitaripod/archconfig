@@ -22,9 +22,10 @@ the desktop says nobody is there. This asks it (GET /cores, password from its co
 every poll and follows it: outside a game the server's tree is left to the server, and
 everything else here follows its "Leave my fast cores free" switch (on the cores the server's
 agents may use while it is on and the person is here, the E-cores plus any fast cores lent;
-every core while it is off or they are away). A game still
-confines everything, the server included, and when it ends the server's tree goes back to what
-the server chose. Only a server that does not answer leaves it to GAME_YIELD_ALWAYS.
+every core while it is off or they are away). A game confines
+everything here too, but the server's tree stays the server's: it keeps its agents to the E-cores
+itself and since 1.100.0 leaves out the apps they opened on the desktop, Steam and the game among
+them, which this cannot tell apart. Only a server that does not answer leaves it to GAME_YIELD_ALWAYS.
 
 tailscode-server 1.64.0 and later has game mode ("Free my fast cores while I play"): it finds the
 Steam launch itself and keeps its own work on the E-cores while one runs. When its /cores answer
@@ -193,7 +194,7 @@ def main() -> int:
         if was_game and not game:
             _pin(model_units, every_cpu, only_from=e_cores)
         if game:
-            _pin(units + model_units, e_cores)
+            _pin(units + model_units, e_cores, server=False if server else None)
             state = "game running: agent builds and local models on E-cores"
         elif server is None:
             if always:
