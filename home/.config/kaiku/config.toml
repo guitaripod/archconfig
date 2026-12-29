@@ -42,6 +42,19 @@ page = "https://midgarcorp.cc/{slug}/"
 [apps.notes]
 6822066419 = "Films: Blender Studio, CC BY."
 
+# What finds each app first in the App Store's search, for the tag on every film. The bare names of these belong to others
+# too: "Crucible" and "Pay Day" do not even show mine on the first page. Checked on 2026-12-29 in the US and UK stores, most
+# of them in the German one too, with ~/Dev/midgar/tools/store/search_probe.py. Two are only the best there is: Living Dex
+# is third in the US, and Double Kick is not found in the UK. Every app that is not here comes first by its name.
+[apps.search]
+6822066419 = "Crucible for Plex"
+6784940198 = "Embr live streams"
+6785542220 = "Helia sunscreen"
+6746733380 = "App of the Dead mythology"
+6779927672 = "Pay Day receipt"
+6736581403 = "Double Kick gluten free"
+6787688416 = "Living Dex bug"
+
 # My own dashboard. Nobody else can get it.
 [[apps.own]]
 id = "libra"
