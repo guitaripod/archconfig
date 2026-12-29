@@ -67,6 +67,12 @@ seam = [0.505, 0.395]
 url = "http://127.0.0.1:7777"
 handle = "guitaripod"
 
+# Who the queue posts for. The shares follow where my apps are downloaded.
+[queue.audience]
+"America/New_York" = 0.4
+"America/Los_Angeles" = 0.2
+"Europe/Berlin" = 0.4
+
 # ACE Music composes a new piece for every film. While a game runs it is left alone.
 [music]
 url = "http://127.0.0.1:23765"
