@@ -2,4 +2,5 @@
 Description=glint region capture
 [Service]
 Type=simple
+KillMode=process
 ExecStart=%h/.local/bin/glint
