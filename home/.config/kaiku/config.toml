@@ -95,6 +95,12 @@ start = "systemctl --user start acemusic"
 hold = "pgrep -f '[S]teamLaunch'"
 ready = 3
 
+# My own songs, for films only I see. The key lies beside the videos, in songs.key.
+[songs]
+url = "http://127.0.0.1:4545"
+folder = "/mnt/nvme8tb/Music"
+hold = "pgrep -f '[S]teamLaunch'"
+
 [keep]
 drawn = { days = 21, gigabytes = 4 }
 recordings = { days = 120, gigabytes = 60 }
