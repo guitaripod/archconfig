@@ -122,6 +122,10 @@ device = "iPhone 17 Pro"
 tablet = "iPad Pro 11-inch (M5)"
 takes = "/mnt/nvme8tb/Clips"
 
+# The rest of who can direct comes from the tailscode server, which is the source of truth for what models there are.
+[filming.bridge]
+url = "http://127.0.0.1:4098"
+
 # Who can direct. The studio and Libra say who does. Optimus Crime sees nothing, so [eyes] looks for it. It
 # is always loaded, which leaves no room for Pennyroyal beside it.
 [[filming.directors]]
