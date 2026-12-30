@@ -122,7 +122,8 @@ device = "iPhone 17 Pro"
 tablet = "iPad Pro 11-inch (M5)"
 takes = "/mnt/nvme8tb/Clips"
 
-# Who can direct. The studio and Libra say who does. Optimus Crime sees nothing, so [eyes] looks for it; Pennyroyal sees.
+# Who can direct. The studio and Libra say who does. Optimus Crime sees nothing, so [eyes] looks for it. It
+# is always loaded, which leaves no room for Pennyroyal beside it.
 [[filming.directors]]
 url = "claude"
 name = "opus"
@@ -138,10 +139,6 @@ name = "fable"
 [[filming.directors]]
 url = "http://localhost:8081/v1"
 name = "optimus-crime"
-
-[[filming.directors]]
-url = "http://localhost:8081/v1"
-name = "pennyroyal"
 
 # `-life` fills in made-up costs.
 [[filming.apps]]
