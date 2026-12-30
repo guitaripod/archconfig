@@ -15,11 +15,6 @@ name = "opus"
 url = "http://localhost:8081/v1"
 name = "qwen3.5-9b-eyes"
 
-# Pennyroyal does everything by itself for a film without Claude. It sees and it uses tools.
-[local]
-url = "http://localhost:8081/v1"
-name = "pennyroyal"
-
 [web]
 listen = "127.0.0.1:4121"
 address = "https://kaiku.midgarcorp.cc"
@@ -116,12 +111,37 @@ leave_out = ["Studio opening on iPhone", "Studio user interface"]
 ready = 8
 hold = "pgrep -f '[S]teamLaunch'"
 
-# A wish is always filmed anew: on my Mac, in simulators and in a hidden copy of the Mac app, and Claude directs.
+# The marketing chief is whoever directs. It gets the downloads and the money of every app from what Libra has saved.
+[chief]
+figures = "/home/marcus/dotfiles/home/.config/kaiku/figures.py"
+
+# A wish is always filmed anew: on my Mac, in simulators and in a hidden copy of the Mac app.
 [filming]
 host = "mac"
 device = "iPhone 17 Pro"
 tablet = "iPad Pro 11-inch (M5)"
 takes = "/mnt/nvme8tb/Clips"
+
+# Who can direct. The studio and Libra say who does. Optimus Crime sees nothing, so [eyes] looks for it; Pennyroyal sees.
+[[filming.directors]]
+url = "claude"
+name = "opus"
+
+[[filming.directors]]
+url = "claude"
+name = "sonnet"
+
+[[filming.directors]]
+url = "claude"
+name = "fable"
+
+[[filming.directors]]
+url = "http://localhost:8081/v1"
+name = "optimus-crime"
+
+[[filming.directors]]
+url = "http://localhost:8081/v1"
+name = "pennyroyal"
 
 # `-life` fills in made-up costs.
 [[filming.apps]]
