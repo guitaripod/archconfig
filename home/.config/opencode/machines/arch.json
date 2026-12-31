@@ -238,7 +238,23 @@
             ]
           },
           "variants": {
-            "think": {
+            "low": {
+              "chat_template_kwargs": {
+                "reasoning_strength": "low"
+              },
+              "temperature": 1.0,
+              "top_p": 0.95,
+              "top_k": 64
+            },
+            "medium": {
+              "chat_template_kwargs": {
+                "reasoning_strength": "medium"
+              },
+              "temperature": 1.0,
+              "top_p": 0.95,
+              "top_k": 64
+            },
+            "high": {
               "chat_template_kwargs": {
                 "reasoning_strength": "high"
               },
@@ -246,9 +262,9 @@
               "top_p": 0.95,
               "top_k": 64
             },
-            "fast": {
+            "xhigh": {
               "chat_template_kwargs": {
-                "reasoning_strength": "low"
+                "reasoning_strength": "xhigh"
               },
               "temperature": 1.0,
               "top_p": 0.95,
