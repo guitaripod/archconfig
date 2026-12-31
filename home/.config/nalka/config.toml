@@ -20,7 +20,7 @@ radius_km = 5.0
 
 [llm]
 enabled = true
-model = "optimus-crime"
+model = "muse-glimmer-nvfp4-vllm"
 timeout_secs = 20
 url = "http://localhost:8081/v1/chat/completions"
 

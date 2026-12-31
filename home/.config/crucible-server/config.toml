@@ -9,7 +9,7 @@ path_map = []
 
 [model]
 url = "http://127.0.0.1:8081/v1"
-name = "optimus-crime"
+name = "muse-glimmer-nvfp4-vllm"
 context = 524288
 
 [sports]

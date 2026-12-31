@@ -3,7 +3,7 @@ data = "/mnt/nvme8tb/kaiku"
 
 [writer]
 url = "http://localhost:8081/v1"
-name = "optimus-crime"
+name = "muse-glimmer-nvfp4-vllm"
 only_if_loaded = true
 
 # Looks at pictures for as long as the big model cannot.

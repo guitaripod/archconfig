@@ -4,7 +4,7 @@ rcon_port = 28961
 
 [llm]
 base_url = "http://127.0.0.1:8081/v1"
-model = "optimus-crime"
+model = "muse-glimmer-nvfp4-vllm"
 
 [llm.extra_body.chat_template_kwargs]
 enable_thinking = false

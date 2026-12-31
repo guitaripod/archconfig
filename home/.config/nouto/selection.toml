@@ -75,7 +75,7 @@ mode = "pack"
 
 [model]
 url = "http://localhost:8081/v1/chat/completions"
-name = "optimus-crime"
+name = "muse-glimmer-nvfp4-vllm"
 timeout = 25
 
 [notify]

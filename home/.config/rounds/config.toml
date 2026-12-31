@@ -69,7 +69,7 @@ terms = ["world religions"]
 repo = "guitaripod/appofthedead"
 
 [routine.buyers]
-llm_model = "optimus-crime"
+llm_model = "muse-glimmer-nvfp4-vllm"
 
 [routine.buyers.telegram]
 env_file = "~/.config/rounds/buyers.env"

@@ -219,6 +219,43 @@
             }
           }
         },
+        "muse-glimmer-nvfp4-vllm": {
+          "name": "Glimmer Flash",
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": true,
+          "limit": {
+            "context": 524288,
+            "output": 32768
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": {
+            "think": {
+              "chat_template_kwargs": {
+                "reasoning_strength": "high"
+              },
+              "temperature": 1.0,
+              "top_p": 0.95,
+              "top_k": 64
+            },
+            "fast": {
+              "chat_template_kwargs": {
+                "reasoning_strength": "low"
+              },
+              "temperature": 1.0,
+              "top_p": 0.95,
+              "top_k": 64
+            }
+          }
+        },
         "groot-19b-a3b-nvfp4": {
           "name": "Groot",
           "reasoning": true,
@@ -258,152 +295,6 @@
             }
           }
         },
-        "nemotron-3.5-bolt-74b-a9b-24gb-gguf": {
-          "name": "Bolt",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "limit": {
-            "context": 262144,
-            "output": 65536
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "variants": {
-            "think": {
-              "chat_template_kwargs": {
-                "enable_thinking": true
-              },
-              "temperature": 1.0,
-              "top_p": 0.95
-            },
-            "fast": {
-              "chat_template_kwargs": {
-                "enable_thinking": true,
-                "medium_effort": true
-              },
-              "temperature": 1.0,
-              "top_p": 0.95
-            },
-            "nothink": {
-              "chat_template_kwargs": {
-                "enable_thinking": false
-              },
-              "temperature": 1.0,
-              "top_p": 0.95
-            }
-          }
-        },
-        "nemotron-3.5-bolt-74b-a9b-24gb-abliterated-gguf": {
-          "name": "Bolt Unchained",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "limit": {
-            "context": 262144,
-            "output": 65536
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "variants": {
-            "think": {
-              "chat_template_kwargs": {
-                "enable_thinking": true
-              },
-              "temperature": 1.0,
-              "top_p": 0.95
-            },
-            "fast": {
-              "chat_template_kwargs": {
-                "enable_thinking": true,
-                "medium_effort": true
-              },
-              "temperature": 1.0,
-              "top_p": 0.95
-            },
-            "nothink": {
-              "chat_template_kwargs": {
-                "enable_thinking": false
-              },
-              "temperature": 1.0,
-              "top_p": 0.95
-            }
-          }
-        },
-        "nemotron-3.5-bolt-e4b-4gb-gguf": {
-          "name": "Bolt Pocket",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": false,
-          "limit": {
-            "context": 131072,
-            "output": 65536
-          },
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "variants": {
-            "think": {
-              "chat_template_kwargs": {
-                "enable_thinking": true
-              },
-              "temperature": 1.0,
-              "top_p": 0.95
-            },
-            "fast": {
-              "chat_template_kwargs": {
-                "enable_thinking": true,
-                "medium_effort": true
-              },
-              "temperature": 1.0,
-              "top_p": 0.95
-            },
-            "nothink": {
-              "chat_template_kwargs": {
-                "enable_thinking": false
-              },
-              "temperature": 1.0,
-              "top_p": 0.95
-            }
-          }
-        },
-        "flint": {
-          "name": "Flint",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": false,
-          "limit": {
-            "context": 262144,
-            "output": 65536
-          },
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
         "mimo-v2.6-distill-9b-gguf": {
           "name": "MiMo",
           "reasoning": true,
@@ -441,148 +332,6 @@
               "top_p": 0.8,
               "top_k": 20,
               "min_p": 0.0
-            }
-          }
-        }
-      }
-    },
-    "sglang": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "SGLang (local)",
-      "options": {
-        "baseURL": "http://localhost:8081/v1"
-      },
-      "models": {
-        "qwen4-35b-a3b-be-nvfp4": {
-          "name": "Qwen4 Uncensored",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": false,
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          },
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "variants": {
-            "think": {
-              "chat_template_kwargs": {
-                "enable_thinking": true
-              },
-              "temperature": 0.6,
-              "top_p": 0.95,
-              "top_k": 20,
-              "min_p": 0.0
-            },
-            "nothink": {
-              "chat_template_kwargs": {
-                "enable_thinking": false
-              },
-              "temperature": 0.7,
-              "top_p": 0.8,
-              "top_k": 20,
-              "min_p": 0.0
-            }
-          }
-        },
-        "inkling-2-mini-26b-gguf": {
-          "name": "Inkling",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "sglang-27b": {
-          "name": "Pennyroyal",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "variants": {
-            "think": {
-              "chat_template_kwargs": {
-                "enable_thinking": true
-              },
-              "temperature": 0.6,
-              "top_p": 0.95,
-              "top_k": 20,
-              "min_p": 0.0
-            },
-            "nothink": {
-              "chat_template_kwargs": {
-                "enable_thinking": false
-              },
-              "temperature": 0.7,
-              "top_p": 0.8,
-              "top_k": 20,
-              "min_p": 0.0
-            }
-          }
-        },
-        "sglang-muse30b": {
-          "name": "Glimmer",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "variants": {
-            "think": {
-              "chat_template_kwargs": {
-                "reasoning_strength": "high"
-              },
-              "temperature": 1.0,
-              "top_p": 0.95,
-              "top_k": 64
-            },
-            "fast": {
-              "chat_template_kwargs": {
-                "reasoning_strength": "low"
-              },
-              "temperature": 1.0,
-              "top_p": 0.95,
-              "top_k": 64
             }
           }
         }

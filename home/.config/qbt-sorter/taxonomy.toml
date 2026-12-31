@@ -19,7 +19,7 @@ slow_disk_upload_kib = 1024
 
 [model]
 url = "http://localhost:8081/v1/chat/completions"
-name = "optimus-crime"
+name = "muse-glimmer-nvfp4-vllm"
 
 # A torrent is answered without thinking first, in under a second. The thinking
 # pass runs only when that answer is unsure, contradicts a format signal, or the
