@@ -144,6 +144,10 @@ name = "fable"
 url = "http://localhost:8081/v1"
 name = "optimus-crime"
 
+[[filming.directors]]
+url = "http://localhost:8081/v1"
+name = "muse-glimmer-nvfp4-vllm"
+
 # `-life` fills in made-up costs.
 [[filming.apps]]
 id = "libra"
