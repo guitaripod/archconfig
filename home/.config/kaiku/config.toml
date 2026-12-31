@@ -16,7 +16,6 @@ url = "http://localhost:8081/v1"
 name = "qwen3.5-9b-eyes"
 
 [web]
-listen = "127.0.0.1:4121"
 address = "https://kaiku.midgarcorp.cc"
 
 # Who I am on every platform, for the studio's "Accounts" page.
