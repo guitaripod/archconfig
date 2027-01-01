@@ -95,10 +95,17 @@ url = "http://127.0.0.1:4545"
 folder = "/mnt/nvme8tb/Music"
 hold = "pgrep -f '[S]teamLaunch'"
 
+# Blender renders every other film in 3D. While a game runs it is left alone.
+[world]
+samples = 32
+at_once = 2
+hold = "pgrep -f '[S]teamLaunch'"
+
 [keep]
-drawn = { days = 21, gigabytes = 4 }
+drawn = { days = 21, gigabytes = 8 }
 recordings = { days = 120, gigabytes = 60 }
 music = { days = 180, gigabytes = 3 }
+skies = { days = 90, gigabytes = 1.5 }
 
 # Where my screen recordings lie. A wish like "the night sky in Solar Beam" is made from these.
 [footage]
