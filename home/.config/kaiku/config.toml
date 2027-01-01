@@ -223,4 +223,14 @@ In a film where the chat itself is what one reads, args -UIPreferredContentSizeC
 - Leave the iPad out of a film that has the iPhone in it: the phone then stands in front of the large robot. On the iPhone "Open full size" fills the whole screen with it, also from above the keyboard, which is the best picture to end on.
 - See it in your room does nothing in a simulator. Leave it alone.
 """
+6751730339 = """
+PixiePocket edits photos and makes pictures with AI. Nothing is paid for while you film: a launch with PX_DEMO reaches no server and keeps nothing, and all people in it are made up.
+Env for every launch: PX_DEMO=start, which is the home page with four sample photos under Recent. From the left: a man in a park, a dog, a torn gray photo of a couple, a woman on a street. PX_MODE=edit opens it on Edit (start with a photo), PX_MODE=create on Create (start with words: templates, then twelve styles on one red fox).
+- The opening (new in 1.14.0): env PX_OPENING=first plays it whole, about 5 seconds from the launch: a spark writes Pixie in light and paints the page in with three strokes. PX_OPENING=0 starts without it. A tap cuts it short, so hands off until the page stands still.
+- Pictures come from PX_FAKE_GENERATION=SECONDS,ART, such as 5,demo_restored for the couple restored. Take 5 seconds or more, or the light it is made in is not seen. Any words and any card then give that picture, so ask only for what it shows.
+- Tap a photo under Recent and it stands large on the page with three ideas made for it. Then a card under Popular edits starts at once; tap its upper third, its lower half lies under the field.
+- Hold a finger on a finished picture for 1.5 seconds and the original comes back with the word Original on it; let go and the new one is there again. This is the best moment to end on.
+- PX_WEAR=STYLE puts a style on from the start, PX_DEMO=posterpaint paints the last scene of a movie poster.
+Leave the store, its prices and the settings alone.
+"""
 libra = "`-LibraOpen crystarium` opens the Crystarium directly. Every number in the demo is made up."
