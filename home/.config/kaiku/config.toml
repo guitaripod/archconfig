@@ -110,7 +110,7 @@ skies = { days = 90, gigabytes = 1.5 }
 # Where my screen recordings lie. A wish like "the night sky in Solar Beam" is made from these.
 [footage]
 folders = ["/mnt/nvme8tb/Clips", "~/Dev/midgar/web/midgarcorp/public/screenshots", "~/Dev/midgar/apps"]
-leave_out = ["Studio opening on iPhone", "Studio user interface"]
+leave_out = ["Studio opening on iPhone", "Studio user interface", "by Kaiku"]
 
 # Optimus Crime has the ideas while nothing is played.
 [thinking]
