@@ -205,6 +205,14 @@ Eye Comfort (new in 2.22.0, film it only when it was asked for) is a warm, dimme
 - iPhone and iPad: hold the picture for 1 second and Off, Evening and Bedtime stand in the menu as three buttons that can be tapped by name; the menu closes and the light spreads over the film. The same three are on the You tab and in the menu of a held You tab. The page behind the row on You has a slider for warmth and one for brightness, for each light by itself.
 - CRUCIBLE_WALK on iPhone and iPad also knows eye=off, eye=evening and eye=bedtime, such as "14:eye=evening", for a change without a finger.
 """
+6787493695 = """
+Describe a Sound draws an equalizer curve from a sentence. In demo mode (args --seed-screenshots) the app answers by itself with curves its real AI once made for these very sentences. Nothing is sent, nothing is paid, and it may be used as often as you like:
+- Make it sound like an old radio: the most dramatic curve, both ends fall away. Then, and only right after it: Now bring the bass back
+- Much more bass. Then, and only right after it: A little less bass, keep the rest
+- Warmer, with softer cymbals / More punch in the drums / Clearer voices / Easy on the ears, late at night / Less boom in the bass
+Any other sentence is turned down with a message, so type only these, large or small letters alike. Env FLACCY_ROUTE=equalizer-describe opens the page, FLACCY_PLAYING=1 has a song play under it. Type the sentence into the field and press "Shape It": about 2 seconds later the curve redraws itself with its name and the reasons for each part, and the song changes with it. FLACCY_EQ_SENTENCE=SENTENCE has it asked for at the start, without typing.
+Make a Playlist and the meaning of lyrics ask a live, paid AI and have no answers in demo mode: they cannot be filmed, so leave them alone.
+"""
 6791660932 = """
 Studio makes pictures with an image model on the person's own computer. A stand-in for that computer runs on localhost while you film. It costs nothing, paints for real to the eye, with a sketch that grows sharp, and is there to be used as often as you like. It hands back the picture whose words are closest to the prompt, so ask only for these six, in these words or the first half of them:
 whale (portrait): a giant glowing whale swimming through a starry sky above a sleeping village, bioluminescent blue and violet
@@ -224,6 +232,11 @@ In a film where the chat itself is what one reads, args -UIPreferredContentSizeC
 - What is typed and sent there, whatever it says, is answered: the agent works for about 2 seconds and the robot stands there again with cat ears, seen from the side it was turned to. So always send "needs cat ears." after `Head`. Rest at least 5 seconds after sending. It answers once for each start.
 - Leave the iPad out of a film that has the iPhone in it: the phone then stands in front of the large robot. On the iPhone "Open full size" fills the whole screen with it, also from above the keyboard, which is the best picture to end on.
 - See it in your room does nothing in a simulator. Leave it alone.
+"What the model sees" turns the pictures an agent made on its way into a story with a title and named parts, written by Apple Intelligence. A simulator has no Apple Intelligence, so the app plays back what it really wrote on an iPad mini for these very pictures: fifteen of a little robot made in Blender, from gray clay to the finished one under night light. It is the real answer, so it may be shown as what it is. Args --demo with env TAILSCODE_OPEN_SESSION=demo-c3 and TAILSCODE_STAGE_WORK=open:/Users/marcus/Dev/marketing-art/kaiku-robot opens the chat in which the robot is made; write that path exactly so. Without open: the work is finished and the page is called "What the model saw".
+- Tap the small row "What the model sees" under the picture of the robot. The page opens with the agent's own words as headings, and about 3 seconds later they melt into the story: "Robot on a Stand", with Fixed arm movement, Made face glow, Applied paint colors and Fixed head size, each with a picture before and one after. Film that change, it is the moment the film is for. Scroll down to the clay after it, and back up.
+- Env TAILSCODE_OPEN_PICTURE=feed opens the page by itself about 4 seconds after the start, if the tap is not wanted.
+- Story and All at the bottom change between the parts and all fifteen pictures side by side. A tap on a picture shows it large.
+- Each start tells the story once more, and closing and opening the page again within one start shows it told already.
 """
 6751730339 = """
 PixiePocket edits photos and makes pictures with AI. Nothing is paid for while you film: a launch with PX_DEMO reaches no server and keeps nothing, and all people in it are made up.
