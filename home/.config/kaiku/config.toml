@@ -112,10 +112,12 @@ skies = { days = 90, gigabytes = 1.5 }
 folders = ["/mnt/nvme8tb/Clips", "~/Dev/midgar/web/midgarcorp/public/screenshots", "~/Dev/midgar/apps"]
 leave_out = ["Studio opening on iPhone", "Studio user interface", "by Kaiku"]
 
-# Optimus Crime has the ideas while nothing is played.
+# The writer has the ideas while nothing is played, those about the newest versions first. Two repositories lie only on the
+# Mac, so their notes are read from the nightly backup.
 [thinking]
 ready = 8
 hold = "pgrep -f '[S]teamLaunch'"
+copies = "/mnt/nvme8tb/github-backup/guitaripod/repositories/{name}/repository"
 
 # The marketing chief is whoever directs. It gets the downloads and the money of every app from what Libra has saved.
 [chief]
