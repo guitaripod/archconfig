@@ -1,5 +1,5 @@
 [Unit]
-Description=Prune regenerable files on the mac every night, over ssh because macOS denies launchd jobs the Xcode install cache
+Description=Run the mac disk cleanup over ssh every night, because macOS closes the Xcode install cache and the Trash to launchd jobs
 
 [Timer]
 OnCalendar=*-*-* 05:00

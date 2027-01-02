@@ -75,3 +75,6 @@ llm_model = "muse-glimmer-nvfp4-vllm"
 env_file = "~/.config/rounds/buyers.env"
 token_key = "BUYERS_BOT_TOKEN"
 chat_key = "BUYERS_CHAT_ID"
+
+[routine.disk]
+keep = ["~/Dev/rust/unrager/target"]
